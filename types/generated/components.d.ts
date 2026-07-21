@@ -49,6 +49,18 @@ export interface SharedFaqItem extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedFooterColumn extends Struct.ComponentSchema {
+  collectionName: 'components_shared_footer_columns';
+  info: {
+    displayName: 'Footer Column';
+    icon: 'layout';
+  };
+  attributes: {
+    links: Schema.Attribute.Component<'shared.nav-link', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedNavLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_nav_links';
   info: {
@@ -124,6 +136,7 @@ declare module '@strapi/strapi' {
       'shared.challenge-item': SharedChallengeItem;
       'shared.client-logo': SharedClientLogo;
       'shared.faq-item': SharedFaqItem;
+      'shared.footer-column': SharedFooterColumn;
       'shared.nav-link': SharedNavLink;
       'shared.process-step': SharedProcessStep;
       'shared.project': SharedProject;

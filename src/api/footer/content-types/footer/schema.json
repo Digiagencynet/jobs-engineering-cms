@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "footers",
+  "info": {
+    "singularName": "footer",
+    "pluralName": "footers",
+    "displayName": "Footer",
+    "description": "Site footer content, one entry per site/city"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "site": {
+      "type": "enumeration",
+      "enum": [
+        "jakarta",
+        "surabaya",
+        "bandung",
+        "medan",
+        "semarang",
+        "makassar",
+        "palembang",
+        "batam",
+        "denpasar",
+        "yogyakarta",
+        "balikpapan",
+        "pekanbaru"
+      ],
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "brandName": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "tagline": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "columns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-column",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "legal": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "copyright": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "wordmark": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    }
+  }
+}
