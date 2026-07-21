@@ -49,6 +49,19 @@ export interface SharedFaqItem extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedNavLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_nav_links';
+  info: {
+    displayName: 'Nav Link';
+    icon: 'link';
+  };
+  attributes: {
+    href: Schema.Attribute.String & Schema.Attribute.Required;
+    icon: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedProcessStep extends Struct.ComponentSchema {
   collectionName: 'components_shared_process_steps';
   info: {
@@ -111,6 +124,7 @@ declare module '@strapi/strapi' {
       'shared.challenge-item': SharedChallengeItem;
       'shared.client-logo': SharedClientLogo;
       'shared.faq-item': SharedFaqItem;
+      'shared.nav-link': SharedNavLink;
       'shared.process-step': SharedProcessStep;
       'shared.project': SharedProject;
       'shared.stat': SharedStat;

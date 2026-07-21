@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "menus",
+  "info": {
+    "singularName": "menu",
+    "pluralName": "menus",
+    "displayName": "Menu",
+    "description": "Site navbar content, one entry per site/city"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "site": {
+      "type": "enumeration",
+      "enum": [
+        "jakarta",
+        "surabaya",
+        "bandung",
+        "medan",
+        "semarang",
+        "makassar",
+        "palembang",
+        "batam",
+        "denpasar",
+        "yogyakarta",
+        "balikpapan",
+        "pekanbaru"
+      ],
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "logoText": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "logoHref": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "ctaText": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "ctaHref": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    }
+  }
+}
