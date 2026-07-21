@@ -1,0 +1,120 @@
+import type { Schema, Struct } from '@strapi/strapi';
+
+export interface SharedBriefField extends Struct.ComponentSchema {
+  collectionName: 'components_shared_brief_fields';
+  info: {
+    displayName: 'Brief Field';
+    icon: 'layout';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface SharedChallengeItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_challenge_items';
+  info: {
+    displayName: 'Challenge Item';
+    icon: 'alert';
+  };
+  attributes: {
+    code: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedClientLogo extends Struct.ComponentSchema {
+  collectionName: 'components_shared_client_logos';
+  info: {
+    displayName: 'Client Logo';
+    icon: 'picture';
+  };
+  attributes: {
+    logo: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedFaqItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_faq_items';
+  info: {
+    displayName: 'FAQ Item';
+    icon: 'question';
+  };
+  attributes: {
+    answer: Schema.Attribute.Text & Schema.Attribute.Required;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedProcessStep extends Struct.ComponentSchema {
+  collectionName: 'components_shared_process_steps';
+  info: {
+    displayName: 'Process Step';
+    icon: 'list';
+  };
+  attributes: {
+    code: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedProject extends Struct.ComponentSchema {
+  collectionName: 'components_shared_projects';
+  info: {
+    displayName: 'Project';
+    icon: 'briefcase';
+  };
+  attributes: {
+    category: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    tags: Schema.Attribute.JSON;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface SharedStat extends Struct.ComponentSchema {
+  collectionName: 'components_shared_stats';
+  info: {
+    displayName: 'Stat';
+    icon: 'chart-bar';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedTestimonial extends Struct.ComponentSchema {
+  collectionName: 'components_shared_testimonials';
+  info: {
+    displayName: 'Testimonial';
+    icon: 'quote';
+  };
+  attributes: {
+    avatar: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+    role: Schema.Attribute.String;
+  };
+}
+
+declare module '@strapi/strapi' {
+  export namespace Public {
+    export interface ComponentSchemas {
+      'shared.brief-field': SharedBriefField;
+      'shared.challenge-item': SharedChallengeItem;
+      'shared.client-logo': SharedClientLogo;
+      'shared.faq-item': SharedFaqItem;
+      'shared.process-step': SharedProcessStep;
+      'shared.project': SharedProject;
+      'shared.stat': SharedStat;
+      'shared.testimonial': SharedTestimonial;
+    }
+  }
+}

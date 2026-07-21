@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_brief_fields",
+  "info": {
+    "displayName": "Brief Field",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "string"
+    }
+  }
+}
