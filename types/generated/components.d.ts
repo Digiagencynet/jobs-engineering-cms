@@ -103,6 +103,18 @@ export interface SharedProject extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_social_links';
+  info: {
+    displayName: 'Social Link';
+    icon: 'globe';
+  };
+  attributes: {
+    platform: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedStat extends Struct.ComponentSchema {
   collectionName: 'components_shared_stats';
   info: {
@@ -140,6 +152,7 @@ declare module '@strapi/strapi' {
       'shared.nav-link': SharedNavLink;
       'shared.process-step': SharedProcessStep;
       'shared.project': SharedProject;
+      'shared.social-link': SharedSocialLink;
       'shared.stat': SharedStat;
       'shared.testimonial': SharedTestimonial;
     }
