@@ -71,51 +71,58 @@ async function buildBaseData(strapi, discipline, ctaText, heroImageId) {
   };
 }
 
-async function buildDetailData(strapi, detail, heroImageId, ogImageId, projectImageIds, avatarId, ctaImageId) {
+function serviceDetailData(d, ids) {
   return {
-    metaTitle: detail.seo?.metaTitle,
-    metaDescription: detail.seo?.metaDescription,
-    metaKeywords: detail.seo?.metaKeywords,
-    ogImage: ogImageId,
-    heroTitle: detail.hero?.title,
-    heroDescription: detail.hero?.description,
-    heroImage: heroImageId,
-    overviewEyebrow: detail.overview?.eyebrow,
-    overviewTitle: detail.overview?.title,
-    overviewTitleMuted: detail.overview?.titleMuted,
-    overviewDescription: detail.overview?.description,
-    stats: (detail.overview?.stats || []).map((s) => ({ value: s.value, label: s.label })),
-    scopeEyebrow: detail.scope?.eyebrow,
-    scopeTitle: detail.scope?.title,
-    scopeTitleMuted: detail.scope?.titleMuted,
-    workEyebrow: detail.work?.eyebrow,
-    workTitle: detail.work?.title,
-    projects: (detail.work?.projects || []).map((p, i) => ({
-      title: p.title,
-      description: p.description,
-      category: p.category || (p.tags ? p.tags[0] : undefined),
-      tags: p.tags || null,
-      url: p.cta?.url,
-      image: projectImageIds[i] || null,
+    metaTitle: d.seo?.metaTitle,
+    metaDescription: d.seo?.metaDescription,
+    metaKeywords: d.seo?.metaKeywords,
+    ogImage: ids.og,
+
+    heroBreadcrumb: d.hero?.breadcrumb || null,
+    heroEyebrow: d.hero?.eyebrow,
+    heroTitle: d.hero?.title,
+    heroTitleMuted: d.hero?.titleMuted,
+    heroDescription: d.hero?.description,
+    heroPrimaryButtonText: d.hero?.primaryButton?.text,
+    heroPrimaryButtonUrl: d.hero?.primaryButton?.url,
+    heroSecondaryButtonText: d.hero?.secondaryButton?.text,
+    heroSecondaryButtonUrl: d.hero?.secondaryButton?.url,
+    heroImage: ids.hero,
+    trustText: d.trust?.text,
+
+    overviewEyebrow: d.overview?.eyebrow,
+    overviewTitle: d.overview?.title,
+    overviewTitleMuted: d.overview?.titleMuted,
+    overviewDescription: d.overview?.description,
+    overviewCtaText: d.overview?.cta?.text,
+    overviewCtaUrl: d.overview?.cta?.url,
+
+    scopeEyebrow: d.scope?.eyebrow,
+    scopeTitle: d.scope?.title,
+    scopeTitleMuted: d.scope?.titleMuted,
+    scopeDescription: d.scope?.description,
+    scopeItems: (d.scope?.items || []).map((i) => ({
+      title: i.title,
+      summary: i.summary,
+      description: i.description,
+      ctaText: i.cta?.text,
+      ctaUrl: i.cta?.url,
     })),
-    faqEyebrow: detail.faq?.eyebrow,
-    faqTitle: detail.faq?.title,
-    faqItems: (detail.faq?.items || []).map((f) => ({ question: f.question, answer: f.answer })),
-    testimonialsEyebrow: detail.testimonials?.eyebrow,
-    testimonialsTitle: detail.testimonials?.title,
-    testimonialsTitleMuted: detail.testimonials?.titleMuted,
-    testimonials: (detail.testimonials?.list || []).map((t) => ({
-      quote: t.quote,
-      name: t.name,
-      role: t.role,
-      avatar: avatarId,
-    })),
-    ctaEyebrow: detail.cta?.eyebrow,
-    ctaTitle: detail.cta?.title,
-    ctaTitleMuted: detail.cta?.titleMuted,
-    ctaDescription: detail.cta?.description,
-    ctaButtonText: detail.cta?.form?.buttonText,
-    ctaImage: ctaImageId,
+
+    faqEyebrow: d.faq?.eyebrow,
+    faqTitle: d.faq?.title,
+    faqItems: (d.faq?.items || []).map((f) => ({ question: f.question, answer: f.answer })),
+
+    ctaEyebrow: d.cta?.eyebrow,
+    ctaTitle: d.cta?.title,
+    ctaTitleMuted: d.cta?.titleMuted,
+    ctaDescription: d.cta?.description,
+    ctaLinkText: d.cta?.cta?.text,
+    ctaLinkUrl: d.cta?.cta?.url,
+    ctaBriefTitle: d.cta?.brief?.title,
+    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
+    ctaButtonText: d.cta?.form?.buttonText,
+    ctaImage: ids.cta,
   };
 }
 
@@ -136,13 +143,6 @@ async function main() {
     const heroImageId = await uploadImage(app, '/images/about/hero/about-hero.webp', 'about-hero');
     const ogImageId = heroImageId;
     const ctaImageId = await uploadImage(app, '/images/home/cta/cta-construction.webp', 'cta-construction');
-    const avatarId = await uploadImage(app, '/images/home/testimonials/avatar.webp', 'avatar');
-
-    const projectImageUrls = (enDetail.work?.projects || []).map((p) => p.image?.url);
-    const projectImageIds = [];
-    for (const url of projectImageUrls) {
-      projectImageIds.push(await uploadImage(app, url));
-    }
 
     for (let i = 0; i < enList.length; i += 1) {
       const enDiscipline = enList[i];
@@ -161,8 +161,8 @@ async function main() {
       idData.order = i + 1;
 
       if (isDetailed) {
-        const enDetailData = await buildDetailData(app, enDetail, heroImageId, ogImageId, projectImageIds, avatarId, ctaImageId);
-        const idDetailData = await buildDetailData(app, idDetail, heroImageId, ogImageId, projectImageIds, avatarId, ctaImageId);
+        const enDetailData = serviceDetailData(enDetail, { hero: heroImageId, og: ogImageId, cta: ctaImageId });
+        const idDetailData = serviceDetailData(idDetail, { hero: heroImageId, og: ogImageId, cta: ctaImageId });
         enData = { ...enData, ...enDetailData, slug: slugEn, order: i + 1 };
         idData = { ...idData, ...idDetailData, slug: slugId, order: i + 1 };
       }

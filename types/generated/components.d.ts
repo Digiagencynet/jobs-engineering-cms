@@ -79,6 +79,21 @@ export interface SharedProject extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedScopeItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_scope_items';
+  info: {
+    description: 'Numbered service in a Service page scope list';
+    displayName: 'Scope item';
+  };
+  attributes: {
+    ctaText: Schema.Attribute.String;
+    ctaUrl: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    summary: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedSector extends Struct.ComponentSchema {
   collectionName: 'components_shared_sectors';
   info: {
@@ -163,6 +178,7 @@ declare module '@strapi/strapi' {
       'shared.footer-column': SharedFooterColumn;
       'shared.nav-link': SharedNavLink;
       'shared.project': SharedProject;
+      'shared.scope-item': SharedScopeItem;
       'shared.sector': SharedSector;
       'shared.service-card': SharedServiceCard;
       'shared.social-link': SharedSocialLink;

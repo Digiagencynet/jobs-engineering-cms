@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_scope_items",
+  "info": {
+    "displayName": "Scope item",
+    "description": "Numbered service in a Service page scope list"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    }
+  }
+}
