@@ -13,19 +13,6 @@ export interface SharedBriefField extends Struct.ComponentSchema {
   };
 }
 
-export interface SharedChallengeItem extends Struct.ComponentSchema {
-  collectionName: 'components_shared_challenge_items';
-  info: {
-    displayName: 'Challenge Item';
-    icon: 'alert';
-  };
-  attributes: {
-    code: Schema.Attribute.String;
-    description: Schema.Attribute.Text;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
 export interface SharedClientLogo extends Struct.ComponentSchema {
   collectionName: 'components_shared_client_logos';
   info: {
@@ -73,19 +60,6 @@ export interface SharedNavLink extends Struct.ComponentSchema {
     href: Schema.Attribute.String & Schema.Attribute.Required;
     icon: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
-export interface SharedProcessStep extends Struct.ComponentSchema {
-  collectionName: 'components_shared_process_steps';
-  info: {
-    displayName: 'Process Step';
-    icon: 'list';
-  };
-  attributes: {
-    code: Schema.Attribute.String;
-    description: Schema.Attribute.Text;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -184,12 +158,10 @@ declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'shared.brief-field': SharedBriefField;
-      'shared.challenge-item': SharedChallengeItem;
       'shared.client-logo': SharedClientLogo;
       'shared.faq-item': SharedFaqItem;
       'shared.footer-column': SharedFooterColumn;
       'shared.nav-link': SharedNavLink;
-      'shared.process-step': SharedProcessStep;
       'shared.project': SharedProject;
       'shared.sector': SharedSector;
       'shared.service-card': SharedServiceCard;

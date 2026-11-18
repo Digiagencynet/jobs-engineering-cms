@@ -65,6 +65,7 @@ async function buildHomeData(strapi, home, clientLogoIds, projectImageIds, disci
     ogImage: await uploadImage(strapi, home.seo?.ogImage),
 
     heroTitle: home.hero?.title,
+    heroTitleMuted: home.hero?.titleMuted,
     heroDescription: home.hero?.description,
     heroPrimaryButtonText: home.hero?.primaryButton?.text,
     heroPrimaryButtonUrl: home.hero?.primaryButton?.url,
@@ -73,6 +74,7 @@ async function buildHomeData(strapi, home, clientLogoIds, projectImageIds, disci
     heroImage: await uploadImage(strapi, home.hero?.image?.url),
     heroImageAlt: home.hero?.image?.alt,
 
+    trustText: home.trust?.text,
     clientsTitle: home.clients?.title,
     clientLogos: (home.clients?.logos || []).map((logo, i) => ({
       name: logo.name,
@@ -87,54 +89,52 @@ async function buildHomeData(strapi, home, clientLogoIds, projectImageIds, disci
     whoWeAreCtaUrl: home.whoWeAre?.cta?.url,
     whoWeAreStats: (home.whoWeAre?.stats || []).map((s) => ({ value: s.value, label: s.label })),
 
-    challengeEyebrow: home.challenge?.eyebrow,
-    challengeTitle: home.challenge?.title,
-    challengeTitleMuted: home.challenge?.titleMuted,
-    challengeImage: await uploadImage(strapi, home.challenge?.image?.url),
-    challengeImageAlt: home.challenge?.image?.alt,
-    challengeItems: (home.challenge?.items || []).map((it) => ({
-      code: it.code,
-      title: it.title,
-      description: it.description,
-    })),
+    servicesEyebrow: home.services?.eyebrow,
+    servicesTitle: home.services?.title,
+    servicesTitleMuted: home.services?.titleMuted,
+    servicesDescription: home.services?.description,
+    serviceCards: await Promise.all(
+      (home.services?.cards || []).map(async (c) => ({
+        title: c.title,
+        subtitle: c.subtitle,
+        description: c.description,
+        tags: c.tags || null,
+        image: await uploadImage(strapi, c.image?.url),
+        imageAlt: c.image?.alt,
+        ctaText: c.cta?.text,
+        ctaUrl: c.cta?.url,
+        comingSoon: c.comingSoon || null,
+      }))
+    ),
+
+    sectorsEyebrow: home.sectors?.eyebrow,
+    sectorsTitle: home.sectors?.title,
+    sectorsTitleMuted: home.sectors?.titleMuted,
+    sectors: await Promise.all(
+      (home.sectors?.items || []).map(async (x) => ({
+        name: x.name,
+        description: x.description,
+        image: await uploadImage(strapi, x.image?.url),
+        imageAlt: x.image?.alt,
+        ctaText: x.cta?.text,
+        ctaUrl: x.cta?.url,
+      }))
+    ),
 
     disciplinesEyebrow: home.disciplines?.eyebrow,
     disciplinesTitle: home.disciplines?.title,
     disciplinesTitleMuted: home.disciplines?.titleMuted,
     disciplines: disciplineIds,
 
-    industriesEyebrow: home.industries?.eyebrow,
-    industriesTitle: home.industries?.title,
-    industriesTitleMuted: home.industries?.titleMuted,
-    industriesTags: home.industries?.tags || null,
-    industriesSubtitle: home.industries?.subtitle,
-    industriesDescription: home.industries?.description,
-    industriesImage: await uploadImage(strapi, home.industries?.image?.url),
-    industriesImageAlt: home.industries?.image?.alt,
-
-    processEyebrow: home.process?.eyebrow,
-    processTitle: home.process?.title,
-    processTitleMuted: home.process?.titleMuted,
-    processCtaText: home.process?.cta?.text,
-    processCtaUrl: home.process?.cta?.url,
-    processSteps: (home.process?.steps || []).map((s) => ({
-      code: s.code,
-      title: s.title,
-      description: s.description,
-    })),
-    processImage: await uploadImage(strapi, home.process?.image?.url),
-    processImageAlt: home.process?.image?.alt,
-    processBriefTitle: home.process?.brief?.title,
-    processBriefSubmitLabel: home.process?.brief?.submitLabel,
-    processBriefFields: (home.process?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value })),
-    recommendedServicesTitle: home.process?.recommendedServices?.title,
-    recommendedServicesTitleMuted: home.process?.recommendedServices?.titleMuted,
-    recommendedServicesItems: home.process?.recommendedServices?.items || null,
-
     workEyebrow: home.work?.eyebrow,
     workTitle: home.work?.title,
     workCtaText: home.work?.cta?.text,
     workCtaUrl: home.work?.cta?.url,
+    workScrollHint: home.work?.scrollHint,
+    workCardTitle: home.work?.card?.title,
+    workCardDescription: home.work?.card?.description,
+    workCardLinkText: home.work?.card?.cta?.text,
+    workCardLinkUrl: home.work?.card?.cta?.url,
     projects: (home.work?.projects || []).map((p, i) => ({
       title: p.title,
       description: p.description,
@@ -165,8 +165,10 @@ async function buildHomeData(strapi, home, clientLogoIds, projectImageIds, disci
     ctaTitleMuted: home.cta?.titleMuted,
     ctaDescription: home.cta?.description,
     ctaButtonText: home.cta?.form?.buttonText,
+    ctaLinkText: home.cta?.cta?.text,
+    ctaLinkUrl: home.cta?.cta?.url,
     ctaBriefTitle: home.cta?.brief?.title,
-    ctaBriefFields: (home.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value })),
+    ctaBriefFields: (home.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
     ctaImage: await uploadImage(strapi, home.cta?.image?.url),
     ctaImageAlt: home.cta?.image?.alt,
   };
