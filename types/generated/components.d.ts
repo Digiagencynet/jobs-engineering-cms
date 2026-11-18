@@ -8,6 +8,7 @@ export interface SharedBriefField extends Struct.ComponentSchema {
   };
   attributes: {
     label: Schema.Attribute.String & Schema.Attribute.Required;
+    options: Schema.Attribute.JSON;
     value: Schema.Attribute.String;
   };
 }
@@ -68,6 +69,7 @@ export interface SharedNavLink extends Struct.ComponentSchema {
     icon: 'link';
   };
   attributes: {
+    hasDropdown: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     href: Schema.Attribute.String & Schema.Attribute.Required;
     icon: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
@@ -100,6 +102,43 @@ export interface SharedProject extends Struct.ComponentSchema {
     tags: Schema.Attribute.JSON;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     url: Schema.Attribute.String;
+  };
+}
+
+export interface SharedSector extends Struct.ComponentSchema {
+  collectionName: 'components_shared_sectors';
+  info: {
+    description: 'Home \u2192 Sektor yang Kami Layani tab (Figma 563:240)';
+    displayName: 'Sector';
+    icon: 'layer';
+  };
+  attributes: {
+    ctaText: Schema.Attribute.String;
+    ctaUrl: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedServiceCard extends Struct.ComponentSchema {
+  collectionName: 'components_shared_service_cards';
+  info: {
+    description: 'Home \u2192 Layanan Kami card (Figma 563:148)';
+    displayName: 'Service Card';
+    icon: 'briefcase';
+  };
+  attributes: {
+    comingSoon: Schema.Attribute.String;
+    ctaText: Schema.Attribute.String;
+    ctaUrl: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+    subtitle: Schema.Attribute.String;
+    tags: Schema.Attribute.JSON;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -152,6 +191,8 @@ declare module '@strapi/strapi' {
       'shared.nav-link': SharedNavLink;
       'shared.process-step': SharedProcessStep;
       'shared.project': SharedProject;
+      'shared.sector': SharedSector;
+      'shared.service-card': SharedServiceCard;
       'shared.social-link': SharedSocialLink;
       'shared.stat': SharedStat;
       'shared.testimonial': SharedTestimonial;

@@ -16,6 +16,10 @@
     },
     "icon": {
       "type": "string"
+    },
+    "hasDropdown": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

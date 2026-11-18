@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_sectors",
+  "info": {
+    "displayName": "Sector",
+    "icon": "layer",
+    "description": "Home → Sektor yang Kami Layani tab (Figma 563:240)"
+  },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageAlt": { "type": "string" },
+    "ctaText": { "type": "string" },
+    "ctaUrl": { "type": "string" }
+  }
+}

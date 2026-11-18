@@ -12,6 +12,9 @@
     },
     "value": {
       "type": "string"
+    },
+    "options": {
+      "type": "json"
     }
   }
 }
