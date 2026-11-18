@@ -10,6 +10,9 @@
       "type": "string",
       "required": true
     },
+    "icon": {
+      "type": "string"
+    },
     "summary": {
       "type": "text"
     },

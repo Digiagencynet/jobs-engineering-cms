@@ -65,6 +65,7 @@ function serviceDetailData(d, ids) {
     heroTitle: d.hero?.title,
     heroTitleMuted: d.hero?.titleMuted,
     heroDescription: d.hero?.description,
+    heroDescriptionMobile: d.hero?.descriptionMobile,
     heroPrimaryButtonText: d.hero?.primaryButton?.text,
     heroPrimaryButtonUrl: d.hero?.primaryButton?.url,
     heroSecondaryButtonText: d.hero?.secondaryButton?.text,
@@ -83,8 +84,10 @@ function serviceDetailData(d, ids) {
     scopeTitle: d.scope?.title,
     scopeTitleMuted: d.scope?.titleMuted,
     scopeDescription: d.scope?.description,
+    scopeDescriptionMobile: d.scope?.descriptionMobile,
     scopeItems: (d.scope?.items || []).map((i) => ({
       title: i.title,
+      icon: i.icon,
       summary: i.summary,
       description: i.description,
       ctaText: i.cta?.text,
@@ -105,6 +108,13 @@ function serviceDetailData(d, ids) {
     ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
     ctaButtonText: d.cta?.form?.buttonText,
     ctaImage: ids.cta,
+
+    closingTitle: d.closing?.title,
+    closingDescription: d.closing?.description,
+    closingPrimaryText: d.closing?.primaryButton?.text,
+    closingPrimaryUrl: d.closing?.primaryButton?.url,
+    closingSecondaryText: d.closing?.secondaryButton?.text,
+    closingSecondaryUrl: d.closing?.secondaryButton?.url,
   };
 }
 

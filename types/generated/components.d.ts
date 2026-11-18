@@ -89,6 +89,7 @@ export interface SharedScopeItem extends Struct.ComponentSchema {
     ctaText: Schema.Attribute.String;
     ctaUrl: Schema.Attribute.String;
     description: Schema.Attribute.Text;
+    icon: Schema.Attribute.String;
     summary: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
