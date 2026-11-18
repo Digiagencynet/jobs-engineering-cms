@@ -361,6 +361,14 @@
         }
       }
     },
+    "workSubtitle": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "workCtaText": {
       "type": "string",
       "pluginOptions": {

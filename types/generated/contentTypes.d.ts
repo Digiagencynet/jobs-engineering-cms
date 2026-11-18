@@ -1278,6 +1278,12 @@ export interface ApiHomeHome extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    workSubtitle: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     workTitle: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {

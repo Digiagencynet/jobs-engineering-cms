@@ -128,6 +128,7 @@ async function buildHomeData(strapi, home, clientLogoIds, projectImageIds, disci
 
     workEyebrow: home.work?.eyebrow,
     workTitle: home.work?.title,
+    workSubtitle: home.work?.subtitle,
     workCtaText: home.work?.cta?.text,
     workCtaUrl: home.work?.cta?.url,
     workScrollHint: home.work?.scrollHint,

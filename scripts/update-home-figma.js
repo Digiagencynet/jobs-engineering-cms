@@ -113,6 +113,7 @@ async function homeData(strapi, h) {
 
     workEyebrow: h.work?.eyebrow,
     workTitle: h.work?.title,
+    workSubtitle: h.work?.subtitle,
     workCtaText: h.work?.cta?.text,
     workCtaUrl: h.work?.cta?.url,
     workScrollHint: h.work?.scrollHint,
