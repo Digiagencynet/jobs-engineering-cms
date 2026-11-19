@@ -65,9 +65,27 @@
         }
       }
     },
+    "dropdownFocusTitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "dropdownColumns": {
       "type": "component",
       "repeatable": true,
+      "component": "shared.footer-column",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "dropdownOther": {
+      "type": "component",
+      "repeatable": false,
       "component": "shared.footer-column",
       "pluginOptions": {
         "i18n": {

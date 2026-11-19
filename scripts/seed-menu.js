@@ -15,15 +15,22 @@ const idNav = readJson('id/nav.json');
 
 const SITE = process.env.SEED_SITE_SLUG || 'jakarta';
 
+function toDropdown(nav) {
+  const dd = nav.dropdown || {};
+  const links = (arr) => (arr || []).map((l) => ({ name: l.name, href: l.href }));
+  return {
+    dropdownFocusTitle: dd.focusTitle,
+    dropdownColumns: (dd.columns || []).map((c) => ({ title: c.title, label: c.label, href: c.href, links: links(c.links) })),
+    dropdownOther: dd.other ? { title: dd.other.title, links: links(dd.other.links) } : null,
+  };
+}
+
 function buildMenuData(nav) {
   return {
     logoText: nav.logo?.text,
     logoHref: nav.logo?.href,
     links: (nav.links || []).map((l) => ({ name: l.name, href: l.href, icon: l.icon })),
-    dropdownColumns: (nav.dropdown?.columns || []).map((c) => ({
-      title: c.title,
-      links: (c.links || []).map((l) => ({ name: l.name, href: l.href })),
-    })),
+    ...toDropdown(nav),
     ctaText: nav.ctaButton?.text,
     ctaHref: nav.ctaButton?.href,
   };

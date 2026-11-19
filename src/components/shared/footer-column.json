@@ -10,6 +10,12 @@
       "type": "string",
       "required": true
     },
+    "label": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    },
     "links": {
       "type": "component",
       "repeatable": true,

@@ -1,6 +1,6 @@
 'use strict';
 
-// Pushes nav.json `dropdown.columns` (Services mega menu) into the existing
+// Pushes nav.json `links` and `dropdown.columns` (Services mega menu) into the existing
 // Strapi menu entry for both locales. Run: node scripts/update-menu-dropdown.js
 const path = require('path');
 const fs = require('fs');
@@ -13,11 +13,14 @@ function readNav(locale) {
   return JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, locale, 'nav.json'), 'utf8'));
 }
 
-function toColumns(nav) {
-  return (nav.dropdown?.columns || []).map((c) => ({
-    title: c.title,
-    links: (c.links || []).map((l) => ({ name: l.name, href: l.href })),
-  }));
+function toDropdown(nav) {
+  const dd = nav.dropdown || {};
+  const links = (arr) => (arr || []).map((l) => ({ name: l.name, href: l.href }));
+  return {
+    dropdownFocusTitle: dd.focusTitle,
+    dropdownColumns: (dd.columns || []).map((c) => ({ title: c.title, label: c.label, href: c.href, links: links(c.links) })),
+    dropdownOther: dd.other ? { title: dd.other.title, links: links(dd.other.links) } : null,
+  };
 }
 
 async function main() {
@@ -33,7 +36,10 @@ async function main() {
       await app.documents('api::menu.menu').update({
         documentId: existing.documentId,
         locale,
-        data: { dropdownColumns: toColumns(readNav(locale)) },
+        data: {
+          ...toDropdown(readNav(locale)),
+          links: (readNav(locale).links || []).map((l) => ({ name: l.name, href: l.href, icon: l.icon, hasDropdown: !!l.hasDropdown })),
+        },
         status: 'published',
       });
       console.log(`Menu dropdown updated (${locale}, site=${SITE})`);
