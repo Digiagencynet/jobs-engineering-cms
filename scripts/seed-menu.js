@@ -20,6 +20,10 @@ function buildMenuData(nav) {
     logoText: nav.logo?.text,
     logoHref: nav.logo?.href,
     links: (nav.links || []).map((l) => ({ name: l.name, href: l.href, icon: l.icon })),
+    dropdownColumns: (nav.dropdown?.columns || []).map((c) => ({
+      title: c.title,
+      links: (c.links || []).map((l) => ({ name: l.name, href: l.href })),
+    })),
     ctaText: nav.ctaButton?.text,
     ctaHref: nav.ctaButton?.href,
   };

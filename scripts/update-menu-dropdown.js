@@ -1,0 +1,51 @@
+'use strict';
+
+// Pushes nav.json `dropdown.columns` (Services mega menu) into the existing
+// Strapi menu entry for both locales. Run: node scripts/update-menu-dropdown.js
+const path = require('path');
+const fs = require('fs');
+const { compileStrapi, createStrapi } = require('@strapi/strapi');
+
+const CONTENT_DIR = path.join(__dirname, '..', '..', 'jobs-engineering', 'src', 'data', 'content');
+const SITE = process.env.SEED_SITE_SLUG || 'jakarta';
+
+function readNav(locale) {
+  return JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, locale, 'nav.json'), 'utf8'));
+}
+
+function toColumns(nav) {
+  return (nav.dropdown?.columns || []).map((c) => ({
+    title: c.title,
+    links: (c.links || []).map((l) => ({ name: l.name, href: l.href })),
+  }));
+}
+
+async function main() {
+  const appContext = await compileStrapi();
+  const app = await createStrapi(appContext).load();
+  app.log.level = 'error';
+
+  try {
+    const existing = await app.documents('api::menu.menu').findFirst({ locale: 'en', filters: { site: SITE } });
+    if (!existing) throw new Error(`No menu for site=${SITE}. Run seed-menu.js first.`);
+
+    for (const locale of ['en', 'id']) {
+      await app.documents('api::menu.menu').update({
+        documentId: existing.documentId,
+        locale,
+        data: { dropdownColumns: toColumns(readNav(locale)) },
+        status: 'published',
+      });
+      console.log(`Menu dropdown updated (${locale}, site=${SITE})`);
+    }
+  } finally {
+    await app.destroy();
+  }
+}
+
+main()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

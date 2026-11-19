@@ -1325,6 +1325,12 @@ export interface ApiMenuMenu extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    dropdownColumns: Schema.Attribute.Component<'shared.footer-column', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     links: Schema.Attribute.Component<'shared.nav-link', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
