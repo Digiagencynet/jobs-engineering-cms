@@ -121,6 +121,9 @@ function serviceDetailData(d, ids) {
 const TARGETS = [
   { locale: 'en', slug: 'civil-structural', file: 'en/services/civil-structural.json' },
   { locale: 'id', slug: 'sipil-struktur', file: 'id/services/sipil-struktur.json' },
+  // Figma 826:1543 "Layanan Teknik Kelautan"
+  { locale: 'en', slug: 'marine-offshore', file: 'en/services/marine-offshore.json' },
+  { locale: 'id', slug: 'marine-lepas-pantai', file: 'id/services/marine-lepas-pantai.json' },
 ];
 
 async function main() {
