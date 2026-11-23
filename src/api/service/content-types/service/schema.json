@@ -186,6 +186,22 @@
         }
       }
     },
+    "heroTitleMobile": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "heroTitleMutedMobile": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "heroPrimaryButtonText": {
       "type": "text",
       "pluginOptions": {
@@ -481,6 +497,27 @@
       "pluginOptions": {
         "i18n": {
           "localized": false
+        }
+      }
+    },
+    "template": {
+      "type": "enumeration",
+      "enum": [
+        "default",
+        "final"
+      ],
+      "default": "default",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "footer": {
+      "type": "json",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
         }
       }
     }

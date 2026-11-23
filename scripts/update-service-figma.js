@@ -1,6 +1,7 @@
 'use strict';
 
-// Syncs the Figma Service page (node 563:2126, "Sipil Page") into an EXISTING Strapi install.
+// Syncs the Figma Service pages (563:2126 "Sipil Page", 826:1543 "Layanan Teknik Kelautan")
+// into an EXISTING Strapi install.
 // Source of truth: ../jobs-engineering/src/data/content/{en/services/civil-structural,id/services/sipil-struktur}.json
 // (seed-services.js skips when services exist, so this script updates in place.)
 //
@@ -55,6 +56,7 @@ async function uploadImage(strapi, relUrl) {
 
 function serviceDetailData(d, ids) {
   return {
+    template: d.template || 'default',
     metaTitle: d.seo?.metaTitle,
     metaDescription: d.seo?.metaDescription,
     metaKeywords: d.seo?.metaKeywords,
@@ -64,6 +66,8 @@ function serviceDetailData(d, ids) {
     heroEyebrow: d.hero?.eyebrow,
     heroTitle: d.hero?.title,
     heroTitleMuted: d.hero?.titleMuted,
+    heroTitleMobile: d.hero?.titleMobile ?? null,
+    heroTitleMutedMobile: d.hero?.titleMutedMobile ?? null,
     heroDescription: d.hero?.description,
     heroDescriptionMobile: d.hero?.descriptionMobile,
     heroPrimaryButtonText: d.hero?.primaryButton?.text,
@@ -109,12 +113,16 @@ function serviceDetailData(d, ids) {
     ctaButtonText: d.cta?.form?.buttonText,
     ctaImage: ids.cta,
 
-    closingTitle: d.closing?.title,
-    closingDescription: d.closing?.description,
-    closingPrimaryText: d.closing?.primaryButton?.text,
-    closingPrimaryUrl: d.closing?.primaryButton?.url,
-    closingSecondaryText: d.closing?.secondaryButton?.text,
-    closingSecondaryUrl: d.closing?.secondaryButton?.url,
+    // `?? null` so a section removed from the JSON is cleared in Strapi too.
+    closingTitle: d.closing?.title ?? null,
+    closingDescription: d.closing?.description ?? null,
+    closingPrimaryText: d.closing?.primaryButton?.text ?? null,
+    closingPrimaryUrl: d.closing?.primaryButton?.url ?? null,
+    closingSecondaryText: d.closing?.secondaryButton?.text ?? null,
+    closingSecondaryUrl: d.closing?.secondaryButton?.url ?? null,
+
+    // Service footer variant (template "final", Figma 826:1777)
+    footer: d.footer ?? null,
   };
 }
 
