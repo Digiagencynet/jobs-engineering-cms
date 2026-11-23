@@ -44,6 +44,8 @@ export interface SharedFooterColumn extends Struct.ComponentSchema {
     icon: 'layout';
   };
   attributes: {
+    href: Schema.Attribute.String;
+    label: Schema.Attribute.String;
     links: Schema.Attribute.Component<'shared.nav-link', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -170,6 +172,19 @@ export interface SharedTestimonial extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedValueItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_value_items';
+  info: {
+    description: "About page 'Our values' row: title + one-line description.";
+    displayName: 'Value Item';
+    icon: 'star';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -185,6 +200,7 @@ declare module '@strapi/strapi' {
       'shared.social-link': SharedSocialLink;
       'shared.stat': SharedStat;
       'shared.testimonial': SharedTestimonial;
+      'shared.value-item': SharedValueItem;
     }
   }
 }
