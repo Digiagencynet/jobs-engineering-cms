@@ -1,6 +1,6 @@
 'use strict';
 
-// Syncs the Figma Service pages (563:2126 "Sipil Page", 826:1543 "Layanan Teknik Kelautan")
+// Syncs the Figma Service pages (Sipil 563:2517, Kelautan 826:1543; older Sipil 563:2126)
 // into an EXISTING Strapi install.
 // Source of truth: ../jobs-engineering/src/data/content/{en/services/civil-structural,id/services/sipil-struktur}.json
 // (seed-services.js skips when services exist, so this script updates in place.)
@@ -57,6 +57,7 @@ async function uploadImage(strapi, relUrl) {
 function serviceDetailData(d, ids) {
   return {
     template: d.template || 'default',
+    variant: d.variant || 'marine',
     metaTitle: d.seo?.metaTitle,
     metaDescription: d.seo?.metaDescription,
     metaKeywords: d.seo?.metaKeywords,

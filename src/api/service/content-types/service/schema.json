@@ -513,6 +513,19 @@
         }
       }
     },
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "marine",
+        "civil"
+      ],
+      "default": "marine",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "footer": {
       "type": "json",
       "pluginOptions": {
