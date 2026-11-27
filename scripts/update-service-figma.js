@@ -10,6 +10,7 @@
 const path = require('path');
 const fs = require('fs');
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
+const fields = require('./lib/content-fields');
 
 const ASTRO_ROOT = path.join(__dirname, '..', '..', 'jobs-engineering');
 const PUBLIC_DIR = path.join(ASTRO_ROOT, 'public');
@@ -63,7 +64,6 @@ function serviceDetailData(d, ids) {
     metaKeywords: d.seo?.metaKeywords,
     ogImage: ids.og,
 
-    heroBreadcrumb: d.hero?.breadcrumb || null,
     heroEyebrow: d.hero?.eyebrow,
     heroTitle: d.hero?.title,
     heroTitleMuted: d.hero?.titleMuted,
@@ -110,7 +110,7 @@ function serviceDetailData(d, ids) {
     ctaLinkText: d.cta?.cta?.text,
     ctaLinkUrl: d.cta?.cta?.url,
     ctaBriefTitle: d.cta?.brief?.title,
-    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
+    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, optionsLines: (f.options || []).join('\n') || null })),
     ctaButtonText: d.cta?.form?.buttonText,
     ctaImage: ids.cta,
 
@@ -121,9 +121,6 @@ function serviceDetailData(d, ids) {
     closingPrimaryUrl: d.closing?.primaryButton?.url ?? null,
     closingSecondaryText: d.closing?.secondaryButton?.text ?? null,
     closingSecondaryUrl: d.closing?.secondaryButton?.url ?? null,
-
-    // Service footer variant (template "final", Figma 826:1777)
-    footer: d.footer ?? null,
   };
 }
 
@@ -140,6 +137,7 @@ async function main() {
   app.log.level = 'error';
   try {
     const docs = app.documents('api::service.service');
+    const upload = fields.createUploader(app);
     for (const t of TARGETS) {
       const detail = readJson(t.file);
       const found = await docs.findMany({ locale: t.locale, filters: { slug: t.slug, site: SITE }, limit: 1 });
@@ -155,7 +153,11 @@ async function main() {
       await docs.update({
         documentId: found[0].documentId,
         locale: t.locale,
-        data: serviceDetailData(detail, ids),
+        data: {
+          ...serviceDetailData(detail, ids),
+          // Breadcrumb and footer (template "final", Figma 826:1777)
+          ...(await fields.serviceExtraFields(app, upload, { breadcrumb: detail.hero?.breadcrumb, footer: detail.footer })),
+        },
         status: 'published',
       });
       console.log(`Updated ${t.locale} service "${t.slug}" (${found[0].documentId})`);

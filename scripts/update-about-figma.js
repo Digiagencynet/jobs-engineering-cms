@@ -108,7 +108,7 @@ function aboutData(d, ids) {
     ctaLinkText: d.cta?.cta?.text,
     ctaLinkUrl: d.cta?.cta?.url,
     ctaBriefTitle: d.cta?.brief?.title,
-    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
+    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, optionsLines: (f.options || []).join('\n') || null })),
     ctaButtonText: d.cta?.form?.buttonText,
     ctaImage: ids.cta,
     ctaImageAlt: d.cta?.image?.alt,

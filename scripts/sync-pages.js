@@ -5,7 +5,8 @@
 //   - Sub-service (api::sub-service.sub-service): every file in subservices/<parent>/<slug>.json
 // Source of truth: ../jobs-engineering/src/data/content/{id,en}/...
 // id and en of the same page are stored as two locales of one document.
-// Existing entries are updated (content is replaced), missing ones are created and published.
+// Existing entries are updated (every section is REPLACED, including edits made in the admin),
+// missing ones are created and published.
 //
 //   node scripts/sync-pages.js                (SEED_SITE_SLUG=jakarta by default)
 //   node scripts/sync-pages.js pages          (only Page entries)
@@ -14,6 +15,7 @@
 const path = require('path');
 const fs = require('fs');
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
+const fields = require('./lib/content-fields');
 
 const ASTRO_ROOT = path.join(__dirname, '..', '..', 'jobs-engineering');
 const CONTENT_DIR = path.join(ASTRO_ROOT, 'src', 'data', 'content');
@@ -40,7 +42,7 @@ function subSlugPairs() {
   return [...src.matchAll(/\{\s*id:\s*'([^']+)',\s*en:\s*'([^']+)'\s*\}/g)].map((m) => ({ id: m[1], en: m[2] }));
 }
 
-// Split a local page JSON into Strapi fields: seo -> meta fields, the rest -> content.
+// Split a local page JSON into meta fields and the page content.
 function split(json, extra = {}) {
   const { seo = {}, template, ...content } = json;
   return {
@@ -48,9 +50,9 @@ function split(json, extra = {}) {
       metaTitle: seo.metaTitle || null,
       metaDescription: seo.metaDescription || null,
       metaKeywords: seo.metaKeywords || null,
-      content,
       ...extra,
     },
+    content,
     template,
   };
 }
@@ -76,21 +78,24 @@ async function upsert(docs, label, filtersFor, localeData) {
   }
 }
 
-async function syncPages(app) {
+async function syncPages(app, upload) {
   console.log(`Pages (site ${SITE})`);
   const docs = app.documents('api::page.page');
   for (const [key, file] of Object.entries(PAGES)) {
-    const localeData = ['id', 'en'].map((locale) => {
+    const localeData = [];
+    for (const locale of ['id', 'en']) {
       const json = readJson(`${locale}/${file}`);
       const title = firstLine(json.title || json.hero?.title || json.seo?.metaTitle || key);
-      return [locale, { ...split(json).data, site: SITE, key, title }];
-    });
+      const { data, content } = split(json);
+      const sections = await fields.pageFields(app, upload, key, content);
+      localeData.push([locale, { ...data, ...sections, site: SITE, key, title }]);
+    }
     // key is not localized, so the en locale is found through the id document.
     await upsert(docs, `page ${key}`, () => ({ site: SITE, key }), localeData);
   }
 }
 
-async function syncSubServices(app) {
+async function syncSubServices(app, upload) {
   console.log(`Sub-services (site ${SITE})`);
   const docs = app.documents('api::sub-service.sub-service');
   const pairs = subSlugPairs();
@@ -113,13 +118,14 @@ async function syncSubServices(app) {
           continue;
         }
         const json = readJson(rel);
-        const { data, template } = split(json, {
+        const { data, content, template } = split(json, {
           site: SITE,
           parent: slugs[locale].parent,
           slug: slugs[locale].slug,
           name: firstLine(json.hero?.title || slugs[locale].slug),
         });
-        localeData.push([locale, { ...data, template: template || 'default' }]);
+        const sections = await fields.subServiceFields(app, upload, content);
+        localeData.push([locale, { ...data, ...sections, template: template || 'default' }]);
       }
       await upsert(docs, `sub-service ${parent.id}/${idSlug}`, (locale) => ({ site: SITE, ...slugs[locale] }), localeData);
     }
@@ -130,8 +136,9 @@ async function main() {
   const app = await createStrapi(await compileStrapi()).load();
   app.log.level = 'error';
   try {
-    if (ONLY !== 'sub-services') await syncPages(app);
-    if (ONLY !== 'pages') await syncSubServices(app);
+    const upload = fields.createUploader(app);
+    if (ONLY !== 'sub-services') await syncPages(app, upload);
+    if (ONLY !== 'pages') await syncSubServices(app, upload);
     console.log('Done.');
   } finally {
     await app.destroy();

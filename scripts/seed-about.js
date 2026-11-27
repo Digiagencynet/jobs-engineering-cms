@@ -84,7 +84,7 @@ async function buildAboutData(strapi, about, heroImageId, introImageIds, valuesI
     valuesEyebrow: about.values?.eyebrow,
     valuesTitle: about.values?.title,
     valuesTitleMuted: about.values?.titleMuted,
-    valuesTags: about.values?.tags || null,
+    valuesTagsLines: (about.values?.tags || []).join('\n') || null,
     valuesDescription: about.values?.description,
     valuesImage: valuesImageId,
     valuesImageAlt: about.values?.image?.alt,

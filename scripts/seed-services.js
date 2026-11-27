@@ -3,6 +3,7 @@
 const path = require('path');
 const fs = require('fs');
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
+const fields = require('./lib/content-fields');
 
 const ASTRO_ROOT = path.join(__dirname, '..', '..', 'jobs-engineering');
 const PUBLIC_DIR = path.join(ASTRO_ROOT, 'public');
@@ -78,7 +79,6 @@ function serviceDetailData(d, ids) {
     metaKeywords: d.seo?.metaKeywords,
     ogImage: ids.og,
 
-    heroBreadcrumb: d.hero?.breadcrumb || null,
     heroEyebrow: d.hero?.eyebrow,
     heroTitle: d.hero?.title,
     heroTitleMuted: d.hero?.titleMuted,
@@ -123,7 +123,7 @@ function serviceDetailData(d, ids) {
     ctaLinkText: d.cta?.cta?.text,
     ctaLinkUrl: d.cta?.cta?.url,
     ctaBriefTitle: d.cta?.brief?.title,
-    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
+    ctaBriefFields: (d.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, optionsLines: (f.options || []).join('\n') || null })),
     ctaButtonText: d.cta?.form?.buttonText,
     ctaImage: ids.cta,
 
@@ -173,8 +173,10 @@ async function main() {
       if (isDetailed) {
         const enDetailData = serviceDetailData(enDetail, { hero: heroImageId, og: ogImageId, cta: ctaImageId });
         const idDetailData = serviceDetailData(idDetail, { hero: heroImageId, og: ogImageId, cta: ctaImageId });
-        enData = { ...enData, ...enDetailData, slug: slugEn, order: i + 1 };
-        idData = { ...idData, ...idDetailData, slug: slugId, order: i + 1 };
+        const upload = fields.createUploader(app);
+        const extra = (d) => fields.serviceExtraFields(app, upload, { breadcrumb: d.hero?.breadcrumb, footer: d.footer });
+        enData = { ...enData, ...enDetailData, ...(await extra(enDetail)), slug: slugEn, order: i + 1 };
+        idData = { ...idData, ...idDetailData, ...(await extra(idDetail)), slug: slugId, order: i + 1 };
       }
 
       const created = await app.documents('api::service.service').create({

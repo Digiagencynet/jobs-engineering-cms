@@ -88,7 +88,7 @@ async function homeData(strapi, h) {
         title: c.title,
         subtitle: c.subtitle,
         description: c.description,
-        tags: c.tags || null,
+        tagsLines: (c.tags || []).join('\n') || null,
         image: await uploadImage(strapi, c.image?.url),
         imageAlt: c.image?.alt,
         ctaText: c.cta?.text,
@@ -126,7 +126,7 @@ async function homeData(strapi, h) {
         title: p.title,
         description: p.description,
         category: p.category || null,
-        tags: p.tags || null,
+        tagsLines: (p.tags || []).join('\n') || null,
         url: p.cta?.url,
         image: await uploadImage(strapi, p.image?.url),
       }))
@@ -144,7 +144,7 @@ async function homeData(strapi, h) {
     ctaLinkText: h.cta?.cta?.text,
     ctaLinkUrl: h.cta?.cta?.url,
     ctaBriefTitle: h.cta?.brief?.title,
-    ctaBriefFields: (h.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, options: f.options || null })),
+    ctaBriefFields: (h.cta?.brief?.fields || []).map((f) => ({ label: f.label, value: f.value, optionsLines: (f.options || []).join('\n') || null })),
     ctaImage: await uploadImage(strapi, h.cta?.image?.url),
     ctaImageAlt: h.cta?.image?.alt,
   };
