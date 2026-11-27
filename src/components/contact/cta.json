@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_contact_ctas",
+  "info": {
+    "displayName": "Cta",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    },
+    "secondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    }
+  }
+}

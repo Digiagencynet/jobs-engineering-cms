@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_content_icons",
+  "info": {
+    "displayName": "Ikon",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "upload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "filePath": {
+      "type": "string",
+      "visible": false
+    }
+  }
+}

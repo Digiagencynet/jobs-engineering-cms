@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_form_fields_names",
+  "info": {
+    "displayName": "Form › Fields › Name",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    }
+  }
+}

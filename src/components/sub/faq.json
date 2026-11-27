@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_sub_faqs",
+  "info": {
+    "displayName": "Faq",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq-item",
+      "required": true,
+      "min": 1
+    }
+  }
+}

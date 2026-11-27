@@ -1,0 +1,57 @@
+{
+  "collectionName": "components_sub_heros",
+  "info": {
+    "displayName": "Hero",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "breadcrumb": {
+      "type": "component",
+      "repeatable": true,
+      "component": "content.button",
+      "required": true,
+      "min": 1
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primaryButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    },
+    "secondaryButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    },
+    "images": {
+      "type": "component",
+      "repeatable": true,
+      "component": "content.image",
+      "required": true,
+      "min": 1
+    },
+    "descriptionMaxWidth": {
+      "type": "string",
+      "visible": false
+    },
+    "bgMobile": {
+      "type": "string",
+      "visible": false
+    },
+    "titleCompact": {
+      "type": "boolean",
+      "visible": false
+    }
+  }
+}

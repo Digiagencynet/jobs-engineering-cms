@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_form_fields_disciplines",
+  "info": {
+    "displayName": "Form › Fields › Discipline",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "optionsLines": {
+      "type": "text"
+    }
+  }
+}

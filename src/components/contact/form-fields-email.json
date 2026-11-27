@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_form_fields_emails",
+  "info": {
+    "displayName": "Form › Fields › Email",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    }
+  }
+}

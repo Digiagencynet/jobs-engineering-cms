@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sub_toolss",
+  "info": {
+    "displayName": "Tools",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.tools-items",
+      "required": true,
+      "min": 1
+    },
+    "titleWrap": {
+      "type": "boolean",
+      "visible": false
+    }
+  }
+}

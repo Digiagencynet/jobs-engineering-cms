@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_sub_use_casess",
+  "info": {
+    "displayName": "Use Cases",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "featured": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.use-cases-featured"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.use-cases-items",
+      "required": true,
+      "min": 1
+    },
+    "titleWrap": {
+      "type": "boolean",
+      "visible": false
+    },
+    "mobileCompact": {
+      "type": "boolean",
+      "visible": false
+    }
+  }
+}

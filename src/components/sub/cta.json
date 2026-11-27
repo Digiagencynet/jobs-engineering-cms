@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_sub_ctas",
+  "info": {
+    "displayName": "Cta",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "titleMuted": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    },
+    "brief": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.cta-brief",
+      "required": true
+    },
+    "form": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.cta-form",
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image",
+      "required": true
+    },
+    "titleNowrap": {
+      "type": "boolean",
+      "visible": false
+    }
+  }
+}

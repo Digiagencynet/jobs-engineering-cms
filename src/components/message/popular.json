@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_message_populars",
+  "info": {
+    "displayName": "Popular",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "message.popular-items",
+      "required": true,
+      "min": 1
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_content_spec_rows",
+  "info": {
+    "displayName": "Baris Tabel",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

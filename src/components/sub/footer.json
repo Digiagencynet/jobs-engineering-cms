@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_sub_footers",
+  "info": {
+    "displayName": "Footer",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "tagline": {
+      "type": "text"
+    },
+    "back": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    },
+    "columns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.footer-columns",
+      "required": true,
+      "min": 1
+    },
+    "copyright": {
+      "type": "string"
+    },
+    "legal": {
+      "type": "component",
+      "repeatable": true,
+      "component": "content.footer-link",
+      "required": true,
+      "min": 1
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image",
+      "required": true
+    },
+    "bg": {
+      "type": "string",
+      "visible": false
+    }
+  }
+}

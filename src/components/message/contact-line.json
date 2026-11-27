@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_message_contact_lines",
+  "info": {
+    "displayName": "Contact Line",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "before": {
+      "type": "string"
+    },
+    "highlight": {
+      "type": "string"
+    },
+    "after": {
+      "type": "string"
+    }
+  }
+}

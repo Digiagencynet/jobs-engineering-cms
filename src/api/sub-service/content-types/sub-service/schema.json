@@ -103,14 +103,148 @@
         }
       }
     },
-    "content": {
-      "type": "json",
-      "required": true,
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.hero",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "services": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.services",
       "pluginOptions": {
         "i18n": {
           "localized": true
         }
       }
+    },
+    "standards": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.standards",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "process": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.process",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "useCases": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.use-cases",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "tools": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.tools",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.faq",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.cta",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "back": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "footer": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.footer",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "why": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.why",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "leadsMobile": {
+      "type": "boolean",
+      "visible": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "scope": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sub.scope",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "content": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "visible": false
     }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_contact_form_successs",
+  "info": {
+    "displayName": "Form › Success",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    },
+    "reset": {
+      "type": "string"
+    }
+  }
+}

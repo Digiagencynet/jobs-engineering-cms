@@ -16,8 +16,12 @@
     "category": {
       "type": "string"
     },
+    "tagsLines": {
+      "type": "text"
+    },
     "tags": {
-      "type": "json"
+      "type": "json",
+      "visible": false
     },
     "url": {
       "type": "string"
@@ -25,7 +29,9 @@
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

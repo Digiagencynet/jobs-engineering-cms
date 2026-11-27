@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_sub_cta_forms",
+  "info": {
+    "displayName": "Cta › Form",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "buttonText": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_sub_processs",
+  "info": {
+    "displayName": "Process",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.process-steps",
+      "required": true,
+      "min": 1
+    },
+    "titleWrap": {
+      "type": "boolean",
+      "visible": false
+    },
+    "line": {
+      "type": "string",
+      "visible": false
+    }
+  }
+}

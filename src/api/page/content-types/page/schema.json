@@ -89,14 +89,610 @@
         }
       }
     },
-    "content": {
-      "type": "json",
-      "required": true,
+    "contactHero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.hero",
       "pluginOptions": {
         "i18n": {
           "localized": true
         }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "contact"
+          ]
+        }
       }
+    },
+    "contactForm": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "contact"
+          ]
+        }
+      }
+    },
+    "contactSidebar": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.sidebar",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "contact"
+          ]
+        }
+      }
+    },
+    "contactOffices": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.offices",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "contact"
+          ]
+        }
+      }
+    },
+    "contactChannels": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.channels",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "contact"
+          ]
+        }
+      }
+    },
+    "contactCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.cta",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "contact"
+          ]
+        }
+      }
+    },
+    "legalBreadcrumb": {
+      "type": "component",
+      "repeatable": true,
+      "component": "content.named-link",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalTitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalDocInfo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "legal.meta",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalTocLabel": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalNotice": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalHelp": {
+      "type": "component",
+      "repeatable": false,
+      "component": "legal.help",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "legal.cta",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalIntro": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalSections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "legal.sections",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "legalRelated": {
+      "type": "component",
+      "repeatable": false,
+      "component": "legal.related",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "privacy",
+              "terms"
+            ]
+          ]
+        }
+      }
+    },
+    "messageCode": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageTitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageDescription": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messagePrimaryButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageSecondaryButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageReferenceLabel": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messagePopular": {
+      "type": "component",
+      "repeatable": false,
+      "component": "message.popular",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageReferenceNote": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageIcon": {
+      "type": "enumeration",
+      "enum": [
+        "clock"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageContactLine": {
+      "type": "component",
+      "repeatable": false,
+      "component": "message.contact-line",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "messageSchedule": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "in": [
+            {
+              "var": "key"
+            },
+            [
+              "error-404",
+              "error-500",
+              "maintenance"
+            ]
+          ]
+        }
+      }
+    },
+    "content": {
+      "type": "json",
+      "required": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "visible": false
     }
   }
 }

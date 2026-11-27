@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sub_cta_briefs",
+  "info": {
+    "displayName": "Cta › Brief",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.brief-field",
+      "required": true,
+      "min": 1
+    }
+  }
+}

@@ -7,14 +7,41 @@
   },
   "options": {},
   "attributes": {
-    "title": { "type": "string", "required": true },
-    "subtitle": { "type": "string" },
-    "description": { "type": "text" },
-    "tags": { "type": "json" },
-    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "imageAlt": { "type": "string" },
-    "ctaText": { "type": "string" },
-    "ctaUrl": { "type": "string" },
-    "comingSoon": { "type": "string" }
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "tagsLines": {
+      "type": "text"
+    },
+    "tags": {
+      "type": "json",
+      "visible": false
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    },
+    "comingSoon": {
+      "type": "string"
+    }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_message_popular_itemss",
+  "info": {
+    "displayName": "Popular › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

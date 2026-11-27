@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_legal_helps",
+  "info": {
+    "displayName": "Help",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "email": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sub_use_cases_itemss",
+  "info": {
+    "displayName": "Use Cases › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image",
+      "required": true
+    }
+  }
+}

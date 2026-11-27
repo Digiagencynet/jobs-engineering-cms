@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sub_scope_tabss",
+  "info": {
+    "displayName": "Scope › Tabs",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string"
+    },
+    "kicker": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "short": {
+      "type": "string"
+    },
+    "tag": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.scope-tabs-items",
+      "required": true,
+      "min": 1
+    }
+  }
+}

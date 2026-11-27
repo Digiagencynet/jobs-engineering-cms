@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_legal_sections_blocks_contacts",
+  "info": {
+    "displayName": "Sections › Blocks › Contact",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    }
+  }
+}

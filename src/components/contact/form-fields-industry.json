@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_form_fields_industrys",
+  "info": {
+    "displayName": "Form › Fields › Industry",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "optionsLines": {
+      "type": "text"
+    }
+  }
+}

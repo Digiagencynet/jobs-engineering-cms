@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sub_servicess",
+  "info": {
+    "displayName": "Services",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.services-items",
+      "required": true,
+      "min": 1
+    }
+  }
+}

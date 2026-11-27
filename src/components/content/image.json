@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_content_images",
+  "info": {
+    "displayName": "Gambar",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "upload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "filePath": {
+      "type": "string",
+      "visible": false
+    },
+    "alt": {
+      "type": "string"
+    }
+  }
+}

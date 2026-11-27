@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_form_fields_phones",
+  "info": {
+    "displayName": "Form › Fields › Phone",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    }
+  }
+}

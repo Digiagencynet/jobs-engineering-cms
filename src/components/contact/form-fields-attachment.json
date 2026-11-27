@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_contact_form_fields_attachments",
+  "info": {
+    "displayName": "Form › Fields › Attachment",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "hint": {
+      "type": "text"
+    }
+  }
+}

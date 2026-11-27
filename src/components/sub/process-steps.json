@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sub_process_stepss",
+  "info": {
+    "displayName": "Process › Steps",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "estimate": {
+      "type": "string"
+    }
+  }
+}

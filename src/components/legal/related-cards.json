@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_legal_related_cardss",
+  "info": {
+    "displayName": "Related › Cards",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "cookie",
+        "doc"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    }
+  }
+}

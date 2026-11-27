@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sub_scope_tabs_itemss",
+  "info": {
+    "displayName": "Scope › Tabs › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

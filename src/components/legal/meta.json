@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_legal_metas",
+  "info": {
+    "displayName": "Meta",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "updated": {
+      "type": "string"
+    },
+    "effective": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  }
+}

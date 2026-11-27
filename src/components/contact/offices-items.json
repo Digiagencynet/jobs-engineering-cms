@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_contact_offices_itemss",
+  "info": {
+    "displayName": "Offices › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "city": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image",
+      "required": true
+    }
+  }
+}

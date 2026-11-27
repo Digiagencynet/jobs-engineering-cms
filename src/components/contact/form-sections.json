@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_contact_form_sectionss",
+  "info": {
+    "displayName": "Form › Sections",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "contact": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

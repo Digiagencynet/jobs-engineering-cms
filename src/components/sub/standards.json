@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_sub_standardss",
+  "info": {
+    "displayName": "Standards",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "columnsLines": {
+      "type": "text"
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "content.spec-row",
+      "required": true,
+      "min": 1
+    },
+    "titleWrap": {
+      "type": "boolean",
+      "visible": false
+    },
+    "inset": {
+      "type": "boolean",
+      "visible": false
+    },
+    "codeWidth": {
+      "type": "integer",
+      "visible": false
+    },
+    "bleed": {
+      "type": "boolean",
+      "visible": false
+    }
+  }
+}

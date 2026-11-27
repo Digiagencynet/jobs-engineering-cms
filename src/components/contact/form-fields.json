@@ -1,0 +1,70 @@
+{
+  "collectionName": "components_contact_form_fieldss",
+  "info": {
+    "displayName": "Form › Fields",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-name",
+      "required": true
+    },
+    "email": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-email",
+      "required": true
+    },
+    "phone": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-phone",
+      "required": true
+    },
+    "company": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-company",
+      "required": true
+    },
+    "location": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-location",
+      "required": true
+    },
+    "discipline": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-discipline",
+      "required": true
+    },
+    "industry": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-industry",
+      "required": true
+    },
+    "scale": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-scale",
+      "required": true
+    },
+    "message": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-message",
+      "required": true
+    },
+    "attachment": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields-attachment",
+      "required": true
+    }
+  }
+}

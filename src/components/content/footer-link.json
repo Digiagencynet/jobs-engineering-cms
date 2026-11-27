@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_content_footer_links",
+  "info": {
+    "displayName": "Link Footer",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    }
+  }
+}

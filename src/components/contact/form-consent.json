@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_contact_form_consents",
+  "info": {
+    "displayName": "Form › Consent",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    }
+  }
+}

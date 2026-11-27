@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_legal_relateds",
+  "info": {
+    "displayName": "Related",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "legal.related-cards",
+      "required": true,
+      "min": 1
+    }
+  }
+}

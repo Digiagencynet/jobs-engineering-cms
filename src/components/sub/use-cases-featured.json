@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sub_use_cases_featureds",
+  "info": {
+    "displayName": "Use Cases › Featured",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "tag": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_contact_channels_itemss",
+  "info": {
+    "displayName": "Channels › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "linkedin",
+        "mail"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button",
+      "required": true
+    }
+  }
+}

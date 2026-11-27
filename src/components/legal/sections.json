@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_legal_sectionss",
+  "info": {
+    "displayName": "Sections",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "anchor": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "blocks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "legal.sections-blocks",
+      "required": true,
+      "min": 1
+    }
+  }
+}

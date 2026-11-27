@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_contact_sidebar_stepss",
+  "info": {
+    "displayName": "Sidebar › Steps",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

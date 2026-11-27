@@ -162,13 +162,24 @@
         }
       }
     },
+    "heroBreadcrumbLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "content.button",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "heroBreadcrumb": {
       "type": "json",
       "pluginOptions": {
         "i18n": {
           "localized": true
         }
-      }
+      },
+      "visible": false
     },
     "heroEyebrow": {
       "type": "text",
@@ -526,13 +537,24 @@
         }
       }
     },
+    "footerSection": {
+      "type": "component",
+      "repeatable": false,
+      "component": "service.footer",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "footer": {
       "type": "json",
       "pluginOptions": {
         "i18n": {
           "localized": true
         }
-      }
+      },
+      "visible": false
     }
   }
 }

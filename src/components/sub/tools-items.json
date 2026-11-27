@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_sub_tools_itemss",
+  "info": {
+    "displayName": "Tools › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "/images/services/drainase-banjir/icons/tool-1.png",
+        "/images/services/drainase-banjir/icons/tool-2.png",
+        "/images/services/drainase-banjir/icons/tool-3.png",
+        "/images/services/drainase-banjir/icons/tool-4.png",
+        "/images/services/jalan-infrastruktur/icons/tool-1.png",
+        "/images/services/jalan-infrastruktur/icons/tool-2.png",
+        "/images/services/jalan-infrastruktur/icons/tool-3.png",
+        "/images/services/jalan-infrastruktur/icons/tool-4.png",
+        "/images/services/jalan-infrastruktur/icons/tool-5.png",
+        "/images/services/mep-konstruksi/icons/tool-1.png",
+        "/images/services/mep-konstruksi/icons/tool-2.png",
+        "/images/services/mep-konstruksi/icons/tool-3.png",
+        "/images/services/mep-konstruksi/icons/tool-4.png",
+        "/images/services/pondasi-tanah/icons/tool-1.svg",
+        "/images/services/pondasi-tanah/icons/tool-2.svg",
+        "/images/services/pondasi-tanah/icons/tool-3.svg",
+        "/images/services/pondasi-tanah/icons/tool-4.svg",
+        "/images/services/pondasi-tanah/icons/tool-5.svg",
+        "/images/services/pondasi-tanah/icons/tool-6.svg",
+        "/images/services/tanah-retaining-wall/icons/tool-1.png",
+        "/images/services/tanah-retaining-wall/icons/tool-2.png",
+        "/images/services/tanah-retaining-wall/icons/tool-3.png",
+        "/images/services/tanah-retaining-wall/icons/tool-4.png",
+        "chart",
+        "doc",
+        "drawing",
+        "drop",
+        "piles",
+        "pulse",
+        "scan",
+        "search",
+        "shield",
+        "thermo",
+        "trend"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

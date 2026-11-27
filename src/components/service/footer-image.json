@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_service_footer_images",
+  "info": {
+    "displayName": "Footer › Image",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "upload": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "filePath": {
+      "type": "string",
+      "visible": false
+    },
+    "alt": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "boolean",
+      "visible": false
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_sub_scopes",
+  "info": {
+    "displayName": "Scope",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "titleWrap": {
+      "type": "boolean",
+      "visible": false
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "columns": {
+      "type": "integer",
+      "visible": false
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.scope-cards"
+    },
+    "tabs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sub.scope-tabs"
+    }
+  }
+}

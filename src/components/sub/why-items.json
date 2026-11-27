@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sub_why_itemss",
+  "info": {
+    "displayName": "Why › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "calc",
+        "doc",
+        "engineer",
+        "shield"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

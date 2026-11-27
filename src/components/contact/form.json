@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_contact_forms",
+  "info": {
+    "displayName": "Form",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "sections": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-sections",
+      "required": true
+    },
+    "fields": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-fields",
+      "required": true
+    },
+    "consent": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-consent",
+      "required": true
+    },
+    "submit": {
+      "type": "string"
+    },
+    "success": {
+      "type": "component",
+      "repeatable": false,
+      "component": "contact.form-success",
+      "required": true
+    }
+  }
+}

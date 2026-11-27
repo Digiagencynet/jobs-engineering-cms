@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_legal_sections_blockss",
+  "info": {
+    "displayName": "Sections › Blocks",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "paragraph": {
+      "type": "text"
+    },
+    "bulletsLines": {
+      "type": "text"
+    },
+    "contact": {
+      "type": "component",
+      "repeatable": true,
+      "component": "legal.sections-blocks-contact"
+    }
+  }
+}

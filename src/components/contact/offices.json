@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_contact_officess",
+  "info": {
+    "displayName": "Offices",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "phoneLabel": {
+      "type": "string"
+    },
+    "emailLabel": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "contact.offices-items",
+      "required": true,
+      "min": 1
+    }
+  }
+}

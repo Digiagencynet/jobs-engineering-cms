@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_content_buttons",
+  "info": {
+    "displayName": "Tombol / Link",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_sub_services_itemss",
+  "info": {
+    "displayName": "Services › Items",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "chart",
+        "columns",
+        "concrete",
+        "doc",
+        "drawing",
+        "drop",
+        "pier",
+        "piles",
+        "pulse",
+        "scan",
+        "search",
+        "shield",
+        "steel",
+        "sun",
+        "trend",
+        "wrench"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button"
+    }
+  }
+}
