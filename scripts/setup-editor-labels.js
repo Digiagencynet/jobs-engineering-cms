@@ -20,10 +20,13 @@ const LABELS = {
   template: 'Model tampilan',
   variant: 'Varian tampilan',
   order: 'Urutan',
-  metaTitle: 'SEO · Judul di Google',
-  metaDescription: 'SEO · Deskripsi di Google',
-  metaKeywords: 'SEO · Kata kunci',
-  ogImage: 'SEO · Gambar saat link dibagikan',
+  metaTitle: 'Meta Title (judul di Google)',
+  metaDescription: 'Meta Description (deskripsi di Google)',
+  metaKeywords: 'Meta Keywords (kata kunci)',
+  canonicalUrl: 'Canonical URL (alamat utama)',
+  ogTitle: 'OG Title (judul saat dibagikan)',
+  ogDescription: 'OG Description (deskripsi saat dibagikan)',
+  ogImage: 'OG Image (gambar saat dibagikan)',
   upload: 'Gambar (upload / ganti)',
   alt: 'Keterangan gambar',
   url: 'Link tujuan',
@@ -36,7 +39,7 @@ const LABELS = {
   facebookPixel: 'Meta / Facebook Pixel (ID)',
   ahrefsTag: 'Ahrefs (data-key)',
   semrushTag: 'Semrush (key)',
-  jsonLd: 'Schema JSON-LD (khusus tim SEO)',
+  jsonLd: 'JSON-LD Schema (khusus tim SEO)',
   permalink: 'Alamat situs live',
   robotsTxt: 'Isi robots.txt (khusus tim SEO)',
   llmsTxt: 'Isi llms.txt (khusus tim SEO)',
@@ -82,6 +85,11 @@ const HINTS = {
   metaTitle: 'Judul biru di hasil Google. Maksimal sekitar 60 huruf.',
   metaDescription: 'Teks di bawah judul pada hasil Google. Sekitar 120-160 huruf.',
   metaKeywords: 'Pisahkan dengan koma.',
+  canonicalUrl: 'Kosongkan = otomatis. Isi hanya kalau diminta tim SEO.',
+  ogTitle: 'Judul di WhatsApp, Facebook, LinkedIn. Kosong = sama dengan judul Google.',
+  ogDescription: 'Kosong = sama dengan deskripsi Google.',
+  ogImage: 'Ukuran ideal 1200 x 630. Kosong = gambar bawaan.',
+  jsonLd: 'Schema tambahan untuk halaman ini. Biarkan kosong: schema dasar dibuat otomatis.',
   site: 'Jangan diubah kecuali membuat situs kota baru.',
   key: 'Menentukan bagian mana yang muncul. Jangan diubah.',
   slug: 'Bagian dari alamat web. Mengubahnya membuat link lama rusak.',
@@ -116,8 +124,11 @@ function labelFor(field) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
+const SEO_PAIRS = ['metaTitle', 'metaDescription', 'metaKeywords', 'canonicalUrl', 'ogTitle', 'ogDescription'];
+
 // Short fields sit two to a row; everything else takes the full width.
-function sizeFor(attribute) {
+function sizeFor(attribute, name) {
+  if (SEO_PAIRS.includes(name)) return 6;
   return ['string', 'email', 'enumeration', 'integer', 'boolean'].includes(attribute.type) ? 6 : 12;
 }
 
@@ -126,7 +137,7 @@ function layoutFor(attributes, fields) {
   let row = [];
   let used = 0;
   for (const name of fields) {
-    const size = sizeFor(attributes[name]);
+    const size = sizeFor(attributes[name], name);
     if (used + size > 12) {
       rows.push(row);
       row = [];

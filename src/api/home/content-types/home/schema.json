@@ -63,6 +63,30 @@
         }
       }
     },
+    "canonicalUrl": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "ogTitle": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "ogDescription": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "ogImage": {
       "type": "media",
       "multiple": false,
@@ -72,6 +96,14 @@
       "pluginOptions": {
         "i18n": {
           "localized": false
+        }
+      }
+    },
+    "jsonLd": {
+      "type": "json",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
         }
       }
     },
