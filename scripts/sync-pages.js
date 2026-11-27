@@ -1,0 +1,146 @@
+'use strict';
+
+// Copies the JSON-only pages of the Astro site into Strapi:
+//   - Page (api::page.page): contact, privacy, terms, error-404, error-500, maintenance
+//   - Sub-service (api::sub-service.sub-service): every file in subservices/<parent>/<slug>.json
+// Source of truth: ../jobs-engineering/src/data/content/{id,en}/...
+// id and en of the same page are stored as two locales of one document.
+// Existing entries are updated (content is replaced), missing ones are created and published.
+//
+//   node scripts/sync-pages.js                (SEED_SITE_SLUG=jakarta by default)
+//   node scripts/sync-pages.js pages          (only Page entries)
+//   node scripts/sync-pages.js sub-services   (only Sub-service entries)
+
+const path = require('path');
+const fs = require('fs');
+const { compileStrapi, createStrapi } = require('@strapi/strapi');
+
+const ASTRO_ROOT = path.join(__dirname, '..', '..', 'jobs-engineering');
+const CONTENT_DIR = path.join(ASTRO_ROOT, 'src', 'data', 'content');
+const SITE = process.env.SEED_SITE_SLUG || 'jakarta';
+const ONLY = process.argv[2];
+
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, rel), 'utf8'));
+
+// key -> local file (same name in id and en)
+const PAGES = {
+  contact: 'contact-page.json',
+  privacy: 'legal/privacy.json',
+  terms: 'legal/terms.json',
+  'error-404': 'error.json',
+  'error-500': 'error-500.json',
+  maintenance: 'maintenance.json',
+};
+
+const PARENTS = [{ id: 'sipil-struktur', en: 'civil-structural' }, { id: 'marine-lepas-pantai', en: 'marine-offshore' }];
+
+// id/en slug pairs, read from the Astro site so there is one list to maintain.
+function subSlugPairs() {
+  const src = fs.readFileSync(path.join(ASTRO_ROOT, 'src', 'lib', 'alternates.js'), 'utf8');
+  return [...src.matchAll(/\{\s*id:\s*'([^']+)',\s*en:\s*'([^']+)'\s*\}/g)].map((m) => ({ id: m[1], en: m[2] }));
+}
+
+// Split a local page JSON into Strapi fields: seo -> meta fields, the rest -> content.
+function split(json, extra = {}) {
+  const { seo = {}, template, ...content } = json;
+  return {
+    data: {
+      metaTitle: seo.metaTitle || null,
+      metaDescription: seo.metaDescription || null,
+      metaKeywords: seo.metaKeywords || null,
+      content,
+      ...extra,
+    },
+    template,
+  };
+}
+
+const firstLine = (s) => String(s || '').split('\n').join(' ').trim();
+
+async function upsert(docs, label, filtersFor, localeData) {
+  let documentId = null;
+  for (const [locale, data] of localeData) {
+    const found = await docs.findMany({ locale, filters: filtersFor(locale), limit: 1 });
+    if (found.length) {
+      documentId = found[0].documentId;
+      await docs.update({ documentId, locale, data, status: 'published' });
+      console.log(`  updated ${locale} ${label}`);
+    } else if (documentId) {
+      await docs.update({ documentId, locale, data, status: 'published' });
+      console.log(`  added ${locale} locale to ${label}`);
+    } else {
+      const created = await docs.create({ locale, data, status: 'published' });
+      documentId = created.documentId;
+      console.log(`  created ${locale} ${label}`);
+    }
+  }
+}
+
+async function syncPages(app) {
+  console.log(`Pages (site ${SITE})`);
+  const docs = app.documents('api::page.page');
+  for (const [key, file] of Object.entries(PAGES)) {
+    const localeData = ['id', 'en'].map((locale) => {
+      const json = readJson(`${locale}/${file}`);
+      const title = firstLine(json.title || json.hero?.title || json.seo?.metaTitle || key);
+      return [locale, { ...split(json).data, site: SITE, key, title }];
+    });
+    // key is not localized, so the en locale is found through the id document.
+    await upsert(docs, `page ${key}`, () => ({ site: SITE, key }), localeData);
+  }
+}
+
+async function syncSubServices(app) {
+  console.log(`Sub-services (site ${SITE})`);
+  const docs = app.documents('api::sub-service.sub-service');
+  const pairs = subSlugPairs();
+  for (const parent of PARENTS) {
+    const dir = path.join(CONTENT_DIR, 'id', 'subservices', parent.id);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const idSlug = file.replace(/\.json$/, '');
+      const pair = pairs.find((p) => p.id === idSlug);
+      if (!pair) {
+        console.warn(`  [skip] ${parent.id}/${idSlug}: no en pair in alternates.js`);
+        continue;
+      }
+      const slugs = { id: { parent: parent.id, slug: idSlug }, en: { parent: parent.en, slug: pair.en } };
+      const localeData = [];
+      for (const locale of ['id', 'en']) {
+        const rel = `${locale}/subservices/${slugs[locale].parent}/${slugs[locale].slug}.json`;
+        if (!fs.existsSync(path.join(CONTENT_DIR, rel))) {
+          console.warn(`  [skip ${locale}] missing ${rel}`);
+          continue;
+        }
+        const json = readJson(rel);
+        const { data, template } = split(json, {
+          site: SITE,
+          parent: slugs[locale].parent,
+          slug: slugs[locale].slug,
+          name: firstLine(json.hero?.title || slugs[locale].slug),
+        });
+        localeData.push([locale, { ...data, template: template || 'default' }]);
+      }
+      await upsert(docs, `sub-service ${parent.id}/${idSlug}`, (locale) => ({ site: SITE, ...slugs[locale] }), localeData);
+    }
+  }
+}
+
+async function main() {
+  const app = await createStrapi(await compileStrapi()).load();
+  app.log.level = 'error';
+  try {
+    if (ONLY !== 'sub-services') await syncPages(app);
+    if (ONLY !== 'pages') await syncSubServices(app);
+    console.log('Done.');
+  } finally {
+    await app.destroy();
+  }
+}
+
+main()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
