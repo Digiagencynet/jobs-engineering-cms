@@ -1,0 +1,91 @@
+{
+  "kind": "collectionType",
+  "collectionName": "analytic_seos",
+  "info": {
+    "singularName": "analytic-seo",
+    "pluralName": "analytic-seos",
+    "displayName": "Analytic Seo",
+    "description": "Analytics and SEO configuration, one entry per site. Empty fields are ignored."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "site": {
+      "type": "enumeration",
+      "enum": [
+        "jakarta",
+        "surabaya",
+        "bandung",
+        "medan",
+        "semarang",
+        "makassar",
+        "palembang",
+        "batam",
+        "denpasar",
+        "yogyakarta",
+        "balikpapan",
+        "pekanbaru"
+      ],
+      "required": true
+    },
+    "ga4": {
+      "type": "string",
+      "description": "Google Analytics 4 measurement ID (G-XXXXXXX)"
+    },
+    "gsc": {
+      "type": "string",
+      "description": "Google Search Console verification token (the content value, or the whole meta tag)"
+    },
+    "gtm": {
+      "type": "string",
+      "description": "Google Tag Manager container ID (GTM-XXXXXXX)"
+    },
+    "microsoftClarity": {
+      "type": "string",
+      "description": "Clarity project ID. Loads only after cookie consent."
+    },
+    "facebookPixel": {
+      "type": "string",
+      "description": "Meta Pixel ID. Loads only after cookie consent."
+    },
+    "ahrefsTag": {
+      "type": "string",
+      "description": "Ahrefs Web Analytics data-key"
+    },
+    "semrushTag": {
+      "type": "string",
+      "description": "Semrush tracking key"
+    },
+    "jsonLd": {
+      "type": "json",
+      "description": "Site-wide schema.org object or array. A schema here replaces the built-in one of the same @type."
+    },
+    "metaKeywords": {
+      "type": "text",
+      "description": "Default keywords for pages without their own"
+    },
+    "ogImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "description": "Default share image (1200x630) for pages without their own"
+    },
+    "permalink": {
+      "type": "string",
+      "regex": "^https?:\\/\\/.+",
+      "description": "Live site URL, e.g. https://www.example.com. Used for canonical URLs on preview/local hosts."
+    },
+    "robotsTxt": {
+      "type": "text",
+      "description": "Full robots.txt. Empty = generated (Allow all + sitemap)."
+    },
+    "llmsTxt": {
+      "type": "text",
+      "description": "Full llms.txt. Empty = generated from site content."
+    }
+  }
+}

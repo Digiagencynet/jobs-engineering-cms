@@ -804,6 +804,117 @@ export interface ApiAboutAbout extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAnalyticContactAnalyticContact
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'analytic_contacts';
+  info: {
+    description: 'Business contact used by the website (WhatsApp button, contact page, Organization JSON-LD), one entry per site. Empty fields are ignored.';
+    displayName: 'Analytic Contact';
+    pluralName: 'analytic-contacts';
+    singularName: 'analytic-contact';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    address: Schema.Attribute.Text;
+    businessName: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::analytic-contact.analytic-contact'
+    > &
+      Schema.Attribute.Private;
+    mapEmbedUrl: Schema.Attribute.Text;
+    phone: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    site: Schema.Attribute.Enumeration<
+      [
+        'jakarta',
+        'surabaya',
+        'bandung',
+        'medan',
+        'semarang',
+        'makassar',
+        'palembang',
+        'batam',
+        'denpasar',
+        'yogyakarta',
+        'balikpapan',
+        'pekanbaru',
+      ]
+    > &
+      Schema.Attribute.Required;
+    socials: Schema.Attribute.Component<'shared.social-link', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    waLink: Schema.Attribute.String;
+  };
+}
+
+export interface ApiAnalyticSeoAnalyticSeo extends Struct.CollectionTypeSchema {
+  collectionName: 'analytic_seos';
+  info: {
+    description: 'Analytics and SEO configuration, one entry per site. Empty fields are ignored.';
+    displayName: 'Analytic Seo';
+    pluralName: 'analytic-seos';
+    singularName: 'analytic-seo';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    ahrefsTag: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    facebookPixel: Schema.Attribute.String;
+    ga4: Schema.Attribute.String;
+    gsc: Schema.Attribute.String;
+    gtm: Schema.Attribute.String;
+    jsonLd: Schema.Attribute.JSON;
+    llmsTxt: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::analytic-seo.analytic-seo'
+    > &
+      Schema.Attribute.Private;
+    metaKeywords: Schema.Attribute.Text;
+    microsoftClarity: Schema.Attribute.String;
+    ogImage: Schema.Attribute.Media<'images'>;
+    permalink: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    robotsTxt: Schema.Attribute.Text;
+    semrushTag: Schema.Attribute.String;
+    site: Schema.Attribute.Enumeration<
+      [
+        'jakarta',
+        'surabaya',
+        'bandung',
+        'medan',
+        'semarang',
+        'makassar',
+        'palembang',
+        'batam',
+        'denpasar',
+        'yogyakarta',
+        'balikpapan',
+        'pekanbaru',
+      ]
+    > &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiContactContact extends Struct.CollectionTypeSchema {
   collectionName: 'contacts';
   info: {
@@ -2677,6 +2788,8 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about.about': ApiAboutAbout;
+      'api::analytic-contact.analytic-contact': ApiAnalyticContactAnalyticContact;
+      'api::analytic-seo.analytic-seo': ApiAnalyticSeoAnalyticSeo;
       'api::contact.contact': ApiContactContact;
       'api::footer.footer': ApiFooterFooter;
       'api::home.home': ApiHomeHome;

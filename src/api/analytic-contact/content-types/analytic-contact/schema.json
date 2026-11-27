@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "analytic_contacts",
+  "info": {
+    "singularName": "analytic-contact",
+    "pluralName": "analytic-contacts",
+    "displayName": "Analytic Contact",
+    "description": "Business contact used by the website (WhatsApp button, contact page, Organization JSON-LD), one entry per site. Empty fields are ignored."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "site": {
+      "type": "enumeration",
+      "enum": [
+        "jakarta",
+        "surabaya",
+        "bandung",
+        "medan",
+        "semarang",
+        "makassar",
+        "palembang",
+        "batam",
+        "denpasar",
+        "yogyakarta",
+        "balikpapan",
+        "pekanbaru"
+      ],
+      "required": true
+    },
+    "businessName": {
+      "type": "string"
+    },
+    "waLink": {
+      "type": "string",
+      "description": "Full WhatsApp URL (https://wa.me/62...) or just the number. Filling it shows the floating WhatsApp button."
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "socials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.social-link"
+    },
+    "address": {
+      "type": "text"
+    },
+    "mapEmbedUrl": {
+      "type": "text"
+    }
+  }
+}
