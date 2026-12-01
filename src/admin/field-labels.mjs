@@ -241,6 +241,7 @@ const FIELDS = {
   prompt: ['Upload instruction', 'Ajakan unggah berkas'],
   action: ['Choose-file text', 'Teks pilih berkas'],
   hint: ['Help text', 'Teks petunjuk'],
+  touchPrompt: ['Upload text on phones', 'Teks unggah berkas di HP'],
   consent: ['Consent', 'Persetujuan'],
   submit: ['Send button text', 'Teks tombol kirim'],
   success: ['After sending', 'Setelah terkirim'],

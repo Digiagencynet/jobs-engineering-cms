@@ -17,6 +17,9 @@
     },
     "hint": {
       "type": "text"
+    },
+    "touchPrompt": {
+      "type": "text"
     }
   }
 }

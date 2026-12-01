@@ -136,6 +136,7 @@ export interface ContactFormFieldsAttachment extends Struct.ComponentSchema {
     hint: Schema.Attribute.Text;
     label: Schema.Attribute.String;
     prompt: Schema.Attribute.String;
+    touchPrompt: Schema.Attribute.Text;
   };
 }
 
