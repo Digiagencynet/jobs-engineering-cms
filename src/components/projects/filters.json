@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_projects_filterss",
+  "info": {
+    "displayName": "Projects › Filters",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "discipline": { "type": "string" },
+    "sector": { "type": "string" },
+    "region": { "type": "string" },
+    "showing": { "type": "string" },
+    "active": { "type": "string" },
+    "clearAll": { "type": "string" },
+    "all": { "type": "string" },
+    "gridView": { "type": "string" },
+    "listView": { "type": "string" },
+    "empty": { "type": "string" }
+  }
+}

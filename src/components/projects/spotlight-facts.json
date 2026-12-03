@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_projects_spotlight_factss",
+  "info": {
+    "displayName": "Spotlight › Facts",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string" },
+    "value": { "type": "string" },
+    "small": { "type": "boolean", "default": false }
+  }
+}

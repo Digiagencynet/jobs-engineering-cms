@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_projects_items",
+  "info": {
+    "displayName": "Projects › Project",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "slug": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "titleNowrap": {
+      "type": "boolean",
+      "default": false
+    },
+    "discipline": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "tagsLines": {
+      "type": "text"
+    }
+  }
+}

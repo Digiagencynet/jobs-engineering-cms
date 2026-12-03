@@ -5,7 +5,7 @@
     "singularName": "page",
     "pluralName": "pages",
     "displayName": "Page",
-    "description": "Standalone pages whose layout is fixed in code: Contact, Privacy, Terms, Error 404/500, Maintenance. One entry per site and key. `content` holds the page JSON exactly as the Astro component reads it (same shape as jobs-engineering/src/data/content/<locale>/<file>.json without seo)."
+    "description": "Standalone pages whose layout is fixed in code: Contact, Projects, Privacy, Terms, Error 404/500, Maintenance. One entry per site and key. `content` holds the page JSON exactly as the Astro component reads it (same shape as jobs-engineering/src/data/content/<locale>/<file>.json without seo)."
   },
   "options": {
     "draftAndPublish": true
@@ -47,7 +47,8 @@
         "terms",
         "error-404",
         "error-500",
-        "maintenance"
+        "maintenance",
+        "projects"
       ],
       "required": true,
       "pluginOptions": {
@@ -724,6 +725,160 @@
               "error-500",
               "maintenance"
             ]
+          ]
+        }
+      }
+    },
+    "projectsTitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsHero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "projects.hero",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsFilters": {
+      "type": "component",
+      "repeatable": false,
+      "component": "projects.filters",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsTotal": {
+      "type": "integer",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "projects.item",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsLoadMore": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsSpotlight": {
+      "type": "component",
+      "repeatable": false,
+      "component": "projects.spotlight",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
+          ]
+        }
+      }
+    },
+    "projectsCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "projects.cta",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "projects"
           ]
         }
       }

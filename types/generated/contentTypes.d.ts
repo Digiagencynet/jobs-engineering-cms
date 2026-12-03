@@ -1728,7 +1728,7 @@ export interface ApiMenuMenu extends Struct.CollectionTypeSchema {
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
-    description: 'Standalone pages whose layout is fixed in code: Contact, Privacy, Terms, Error 404/500, Maintenance. One entry per site and key. `content` holds the page JSON exactly as the Astro component reads it (same shape as jobs-engineering/src/data/content/<locale>/<file>.json without seo).';
+    description: 'Standalone pages whose layout is fixed in code: Contact, Projects, Privacy, Terms, Error 404/500, Maintenance. One entry per site and key. `content` holds the page JSON exactly as the Astro component reads it (same shape as jobs-engineering/src/data/content/<locale>/<file>.json without seo).';
     displayName: 'Page';
     pluralName: 'pages';
     singularName: 'page';
@@ -1800,7 +1800,15 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         };
       }>;
     key: Schema.Attribute.Enumeration<
-      ['contact', 'privacy', 'terms', 'error-404', 'error-500', 'maintenance']
+      [
+        'contact',
+        'privacy',
+        'terms',
+        'error-404',
+        'error-500',
+        'maintenance',
+        'projects',
+      ]
     > &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -1973,6 +1981,54 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         };
       }>;
     ogTitle: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsCta: Schema.Attribute.Component<'projects.cta', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsFilters: Schema.Attribute.Component<'projects.filters', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsHero: Schema.Attribute.Component<'projects.hero', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsItems: Schema.Attribute.Component<'projects.item', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsLoadMore: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsSpotlight: Schema.Attribute.Component<'projects.spotlight', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsTitle: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    projectsTotal: Schema.Attribute.Integer &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;

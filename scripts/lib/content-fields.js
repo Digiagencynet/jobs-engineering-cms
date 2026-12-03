@@ -15,6 +15,7 @@ const RENAMES = { id: 'anchor', meta: 'docInfo', h3: 'heading', p: 'paragraph', 
 // Page key -> prefix of its fields on api::page.page
 const PAGE_PREFIX = {
   contact: 'contact',
+  projects: 'projects',
   privacy: 'legal',
   terms: 'legal',
   'error-404': 'message',

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_projects_spotlights",
+  "info": {
+    "displayName": "Projects › Spotlight",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string" },
+    "titleMuted": { "type": "string" },
+    "slug": { "type": "string" },
+    "discipline": { "type": "string" },
+    "projectTitle": { "type": "string" },
+    "location": { "type": "string" },
+    "image": { "type": "component", "repeatable": false, "component": "content.image", "required": true },
+    "description": { "type": "text" },
+    "facts": { "type": "component", "repeatable": true, "component": "projects.spotlight-facts" },
+    "tagsLines": { "type": "text" },
+    "cta": { "type": "string" }
+  }
+}

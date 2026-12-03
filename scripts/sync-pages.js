@@ -1,7 +1,7 @@
 'use strict';
 
 // Copies the JSON-only pages of the Astro site into Strapi:
-//   - Page (api::page.page): contact, privacy, terms, error-404, error-500, maintenance
+//   - Page (api::page.page): contact, projects, privacy, terms, error-404, error-500, maintenance
 //   - Sub-service (api::sub-service.sub-service): every file in subservices/<parent>/<slug>.json
 // Source of truth: ../jobs-engineering/src/data/content/{id,en}/...
 // id and en of the same page are stored as two locales of one document.
@@ -10,6 +10,7 @@
 //
 //   node scripts/sync-pages.js                (SEED_SITE_SLUG=jakarta by default)
 //   node scripts/sync-pages.js pages          (only Page entries)
+//   node scripts/sync-pages.js pages projects (only the Page with this key)
 //   node scripts/sync-pages.js sub-services   (only Sub-service entries)
 
 const path = require('path');
@@ -21,12 +22,14 @@ const ASTRO_ROOT = path.join(__dirname, '..', '..', 'jobs-engineering');
 const CONTENT_DIR = path.join(ASTRO_ROOT, 'src', 'data', 'content');
 const SITE = process.env.SEED_SITE_SLUG || 'jakarta';
 const ONLY = process.argv[2];
+const ONLY_KEY = process.argv[3]; // optional: only this Page key, e.g. `pages projects`
 
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, rel), 'utf8'));
 
 // key -> local file (same name in id and en)
 const PAGES = {
   contact: 'contact-page.json',
+  projects: 'projects.json',
   privacy: 'legal/privacy.json',
   terms: 'legal/terms.json',
   'error-404': 'error.json',
@@ -82,6 +85,7 @@ async function syncPages(app, upload) {
   console.log(`Pages (site ${SITE})`);
   const docs = app.documents('api::page.page');
   for (const [key, file] of Object.entries(PAGES)) {
+    if (ONLY_KEY && key !== ONLY_KEY) continue;
     const localeData = [];
     for (const locale of ['id', 'en']) {
       const json = readJson(`${locale}/${file}`);

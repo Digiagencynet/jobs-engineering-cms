@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_projects_cta_forms",
+  "info": {
+    "displayName": "CTA › Form",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string" },
+    "fields": { "type": "component", "repeatable": true, "component": "projects.cta-form-fields" },
+    "textarea": { "type": "string" },
+    "submit": { "type": "string" },
+    "success": { "type": "string" }
+  }
+}

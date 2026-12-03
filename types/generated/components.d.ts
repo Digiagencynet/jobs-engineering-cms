@@ -598,6 +598,141 @@ export interface MessagePopularItems extends Struct.ComponentSchema {
   };
 }
 
+export interface ProjectsCta extends Struct.ComponentSchema {
+  collectionName: 'components_projects_ctas';
+  info: {
+    displayName: 'Projects \u203A CTA';
+    icon: 'layout';
+  };
+  attributes: {
+    button: Schema.Attribute.Component<'content.button', false>;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    form: Schema.Attribute.Component<'projects.cta-form', false>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ProjectsCtaForm extends Struct.ComponentSchema {
+  collectionName: 'components_projects_cta_forms';
+  info: {
+    displayName: 'CTA \u203A Form';
+    icon: 'layout';
+  };
+  attributes: {
+    fields: Schema.Attribute.Component<'projects.cta-form-fields', true>;
+    submit: Schema.Attribute.String;
+    success: Schema.Attribute.String;
+    textarea: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ProjectsCtaFormFields extends Struct.ComponentSchema {
+  collectionName: 'components_projects_cta_form_fieldss';
+  info: {
+    displayName: 'CTA form \u203A Fields';
+    icon: 'layout';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    name: Schema.Attribute.String;
+    optionsLines: Schema.Attribute.Text;
+  };
+}
+
+export interface ProjectsFilters extends Struct.ComponentSchema {
+  collectionName: 'components_projects_filterss';
+  info: {
+    displayName: 'Projects \u203A Filters';
+    icon: 'layout';
+  };
+  attributes: {
+    active: Schema.Attribute.String;
+    all: Schema.Attribute.String;
+    clearAll: Schema.Attribute.String;
+    discipline: Schema.Attribute.String;
+    empty: Schema.Attribute.String;
+    gridView: Schema.Attribute.String;
+    listView: Schema.Attribute.String;
+    region: Schema.Attribute.String;
+    sector: Schema.Attribute.String;
+    showing: Schema.Attribute.String;
+  };
+}
+
+export interface ProjectsHero extends Struct.ComponentSchema {
+  collectionName: 'components_projects_heros';
+  info: {
+    displayName: 'Projects \u203A Hero';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    statsLines: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ProjectsItem extends Struct.ComponentSchema {
+  collectionName: 'components_projects_items';
+  info: {
+    displayName: 'Projects \u203A Project';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    discipline: Schema.Attribute.String;
+    image: Schema.Attribute.Component<'content.image', false> &
+      Schema.Attribute.Required;
+    location: Schema.Attribute.String;
+    region: Schema.Attribute.String;
+    sector: Schema.Attribute.String;
+    slug: Schema.Attribute.String;
+    tagsLines: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+    titleNowrap: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    year: Schema.Attribute.String;
+  };
+}
+
+export interface ProjectsSpotlight extends Struct.ComponentSchema {
+  collectionName: 'components_projects_spotlights';
+  info: {
+    displayName: 'Projects \u203A Spotlight';
+    icon: 'layout';
+  };
+  attributes: {
+    cta: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    discipline: Schema.Attribute.String;
+    eyebrow: Schema.Attribute.String;
+    facts: Schema.Attribute.Component<'projects.spotlight-facts', true>;
+    image: Schema.Attribute.Component<'content.image', false> &
+      Schema.Attribute.Required;
+    location: Schema.Attribute.String;
+    projectTitle: Schema.Attribute.String;
+    slug: Schema.Attribute.String;
+    tagsLines: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+    titleMuted: Schema.Attribute.String;
+  };
+}
+
+export interface ProjectsSpotlightFacts extends Struct.ComponentSchema {
+  collectionName: 'components_projects_spotlight_factss';
+  info: {
+    displayName: 'Spotlight \u203A Facts';
+    icon: 'layout';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    small: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    value: Schema.Attribute.String;
+  };
+}
+
 export interface ServiceFooter extends Struct.ComponentSchema {
   collectionName: 'components_service_footers';
   info: {
@@ -1372,6 +1507,14 @@ declare module '@strapi/strapi' {
       'message.contact-line': MessageContactLine;
       'message.popular': MessagePopular;
       'message.popular-items': MessagePopularItems;
+      'projects.cta': ProjectsCta;
+      'projects.cta-form': ProjectsCtaForm;
+      'projects.cta-form-fields': ProjectsCtaFormFields;
+      'projects.filters': ProjectsFilters;
+      'projects.hero': ProjectsHero;
+      'projects.item': ProjectsItem;
+      'projects.spotlight': ProjectsSpotlight;
+      'projects.spotlight-facts': ProjectsSpotlightFacts;
       'service.footer': ServiceFooter;
       'service.footer-columns': ServiceFooterColumns;
       'service.footer-image': ServiceFooterImage;

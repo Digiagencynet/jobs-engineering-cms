@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_projects_heros",
+  "info": {
+    "displayName": "Projects › Hero",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string" },
+    "description": { "type": "text" },
+    "statsLines": { "type": "text" }
+  }
+}

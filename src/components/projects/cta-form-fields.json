@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_projects_cta_form_fieldss",
+  "info": {
+    "displayName": "CTA form › Fields",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string" },
+    "label": { "type": "string" },
+    "optionsLines": { "type": "text" }
+  }
+}
