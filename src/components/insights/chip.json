@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_insights_chip",
+  "info": {
+    "displayName": "Insights \u203a Category button",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    }
+  }
+}

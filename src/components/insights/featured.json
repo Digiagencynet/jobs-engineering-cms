@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_insights_featured",
+  "info": {
+    "displayName": "Insights \u203a Featured block",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "linkText": {
+      "type": "string"
+    },
+    "byText": {
+      "type": "string"
+    }
+  }
+}

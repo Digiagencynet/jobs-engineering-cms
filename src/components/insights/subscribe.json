@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_insights_subscribe",
+  "info": {
+    "displayName": "Insights \u203a Subscribe box",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "button": {
+      "type": "string"
+    },
+    "success": {
+      "type": "string"
+    },
+    "privacy": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button"
+    }
+  }
+}

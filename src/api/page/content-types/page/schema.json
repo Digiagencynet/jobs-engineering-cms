@@ -48,7 +48,8 @@
         "error-404",
         "error-500",
         "maintenance",
-        "projects"
+        "projects",
+        "insights"
       ],
       "required": true,
       "pluginOptions": {
@@ -892,6 +893,142 @@
         }
       },
       "visible": false
+    },
+    "insightsTitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
+    },
+    "insightsHero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "insights.hero",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
+    },
+    "insightsFeatured": {
+      "type": "component",
+      "repeatable": false,
+      "component": "insights.featured",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
+    },
+    "insightsFilters": {
+      "type": "component",
+      "repeatable": false,
+      "component": "insights.filters",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
+    },
+    "insightsSubscribe": {
+      "type": "component",
+      "repeatable": false,
+      "component": "insights.subscribe",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
+    },
+    "insightsDetail": {
+      "type": "component",
+      "repeatable": false,
+      "component": "insights.detail",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
+    },
+    "insightsTotal": {
+      "type": "integer",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "key"
+            },
+            "insights"
+          ]
+        }
+      }
     }
   }
 }

@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_insights_detail",
+  "info": {
+    "displayName": "Insights \u203a Article page texts",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "homeText": {
+      "type": "string"
+    },
+    "insightsText": {
+      "type": "string"
+    },
+    "shareText": {
+      "type": "string"
+    },
+    "copied": {
+      "type": "string"
+    },
+    "relatedEyebrow": {
+      "type": "string"
+    },
+    "relatedTitle": {
+      "type": "string"
+    },
+    "authorEyebrow": {
+      "type": "string"
+    },
+    "authorLink": {
+      "type": "string"
+    },
+    "ctaEyebrow": {
+      "type": "string"
+    },
+    "ctaTitle": {
+      "type": "string"
+    },
+    "ctaDescription": {
+      "type": "text"
+    },
+    "ctaButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button"
+    }
+  }
+}

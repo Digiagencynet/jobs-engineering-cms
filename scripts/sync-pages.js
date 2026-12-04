@@ -4,6 +4,7 @@
 //   - Page (api::page.page): contact, projects, privacy, terms, error-404, error-500, maintenance
 //   - Sub-service (api::sub-service.sub-service): every file in subservices/<parent>/<slug>.json
 //   - Project Detail (api::project-detail.project-detail): every file in project-details/
+//   - Article (api::article.article): the "articles" list of insights.json
 // Source of truth: ../jobs-engineering/src/data/content/{id,en}/...
 // id and en of the same page are stored as two locales of one document.
 // Existing entries are updated (every section is REPLACED, including edits made in the admin),
@@ -13,6 +14,7 @@
 //   node scripts/sync-pages.js pages          (only Page entries)
 //   node scripts/sync-pages.js pages projects (only the Page with this key)
 //   node scripts/sync-pages.js sub-services   (only Sub-service entries)
+//   node scripts/sync-pages.js articles       (only Article entries)
 //   node scripts/sync-pages.js project-details (only Project Detail entries)
 
 const path = require('path');
@@ -32,6 +34,7 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, rel)
 const PAGES = {
   contact: 'contact-page.json',
   projects: 'projects.json',
+  insights: 'insights.json',
   privacy: 'legal/privacy.json',
   terms: 'legal/terms.json',
   'error-404': 'error.json',
@@ -93,6 +96,8 @@ async function syncPages(app, upload) {
       const json = readJson(`${locale}/${file}`);
       const title = firstLine(json.title || json.hero?.title || json.seo?.metaTitle || key);
       const { data, content } = split(json);
+      // Articles are their own entries, see syncArticles.
+      if (key === 'insights') delete content.articles;
       const sections = await fields.pageFields(app, upload, key, content);
       localeData.push([locale, { ...data, ...sections, site: SITE, key, title }]);
     }
@@ -169,6 +174,26 @@ async function syncProjectDetails(app, upload) {
   }
 }
 
+async function syncArticles(app, upload) {
+  console.log(`Articles (site ${SITE})`);
+  const docs = app.documents('api::article.article');
+  const lists = Object.fromEntries(['id', 'en'].map((locale) => [locale, readJson(`${locale}/insights.json`).articles]));
+  for (const first of lists.id) {
+    // id and en versions of an article share their date and topic.
+    const versions = ['id', 'en'].map((locale) => [locale, lists[locale].find((a) => a.date === first.date && a.topic === first.topic)]);
+    const slugs = Object.fromEntries(versions.filter(([, a]) => a).map(([locale, a]) => [locale, a.slug]));
+    const localeData = [];
+    for (const [locale, article] of versions) {
+      if (!article) continue;
+      const { slug, title, relatedSlugs, seo, ...content } = article;
+      const { data } = split({ seo }, { site: SITE, slug, name: title });
+      const sections = await fields.articleFields(app, upload, content);
+      localeData.push([locale, { ...data, ...sections, relatedSlugsLines: fields.toLines(relatedSlugs) }]);
+    }
+    await upsert(docs, `article ${first.slug}`, (locale) => ({ site: SITE, slug: slugs[locale] }), localeData);
+  }
+}
+
 async function main() {
   const app = await createStrapi(await compileStrapi()).load();
   app.log.level = 'error';
@@ -176,6 +201,7 @@ async function main() {
     const upload = fields.createUploader(app);
     if (!ONLY || ONLY === 'pages') await syncPages(app, upload);
     if (!ONLY || ONLY === 'sub-services') await syncSubServices(app, upload);
+    if (!ONLY || ONLY === 'articles') await syncArticles(app, upload);
     if (!ONLY || ONLY === 'project-details') await syncProjectDetails(app, upload);
     console.log('Done.');
   } finally {

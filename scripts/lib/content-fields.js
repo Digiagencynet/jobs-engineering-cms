@@ -16,6 +16,7 @@ const RENAMES = { id: 'anchor', meta: 'docInfo', h3: 'heading', p: 'paragraph', 
 const PAGE_PREFIX = {
   contact: 'contact',
   projects: 'projects',
+  insights: 'insights',
   privacy: 'legal',
   terms: 'legal',
   'error-404': 'message',
@@ -116,6 +117,9 @@ async function pageFields(app, upload, key, content) {
 const projectDetailFields = (app, upload, content) =>
   toFields(app, upload, app.contentTypes['api::project-detail.project-detail'].attributes, content);
 
+const articleFields = (app, upload, content) =>
+  toFields(app, upload, app.contentTypes['api::article.article'].attributes, content);
+
 // Service breadcrumb ([{ text, url }]) and footer ({ ... }) -> components.
 async function serviceExtraFields(app, upload, { breadcrumb, footer }) {
   const { attributes } = app.contentTypes['api::service.service'];
@@ -125,4 +129,4 @@ async function serviceExtraFields(app, upload, { breadcrumb, footer }) {
   };
 }
 
-module.exports = { PAGE_PREFIX, toLines, createUploader, subServiceFields, projectDetailFields, pageFields, serviceExtraFields };
+module.exports = { PAGE_PREFIX, toLines, createUploader, subServiceFields, projectDetailFields, articleFields, pageFields, serviceExtraFields };

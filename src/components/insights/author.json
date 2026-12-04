@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_insights_author",
+  "info": {
+    "displayName": "Insights \u203a Author",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "shortName": {
+      "type": "string"
+    },
+    "initials": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "text"
+    }
+  }
+}

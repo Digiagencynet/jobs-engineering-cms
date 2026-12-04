@@ -16,6 +16,8 @@ const CONTENT_DIR = path.join(__dirname, '..', '..', 'jobs-engineering', 'src', 
 const SITE = process.env.SEED_SITE_SLUG || 'jakarta';
 const FIELDS = ['metaTitle', 'metaDescription', 'metaKeywords'];
 const PAGE_FILES = {
+  projects: 'projects',
+  insights: 'insights',
   contact: 'contact-page',
   privacy: 'legal/privacy',
   terms: 'legal/terms',
@@ -31,6 +33,7 @@ const TYPES = {
   'api::service.service': (e) => `services/${e.slug}`,
   'api::sub-service.sub-service': (e) => `subservices/${e.parent}/${e.slug}`,
   'api::page.page': (e) => PAGE_FILES[e.key],
+  // Article meta falls back to its title and excerpt on the site.
   'api::project-detail.project-detail': (e) => `project-details/${e.slug}`,
 };
 

@@ -154,7 +154,7 @@ const FIELDS = {
   description: ['Description', 'Deskripsi'],
   summary: ['Summary', 'Ringkasan'],
   text: ['Text', 'Teks'],
-  body: ['Message text', 'Isi pesan'],
+  body: ['Text', 'Isi teks'],
   label: ['Label', 'Label'],
   value: ['Value', 'Isi'],
   number: ['Number', 'Nomor'],
@@ -288,6 +288,24 @@ const FIELDS = {
   outcome: ['Outcome', 'Hasil proyek'],
   initials: ['Initials in the circle', 'Inisial di lingkaran'],
   related: ['Related projects', 'Proyek terkait'],
+  // insight pages
+  insightsTitle: ['Page title', 'Judul halaman'],
+  insightsHero: ['Hero (top section)', 'Hero (bagian atas)'],
+  insightsFeatured: ['Featured article block', 'Blok artikel pilihan'],
+  insightsFilters: ['Filter bar texts', 'Teks bar filter'],
+  insightsSubscribe: ['Subscribe box', 'Kotak berlangganan'],
+  insightsDetail: ['Article page texts', 'Teks halaman artikel'],
+  insightsTotal: ['Total articles shown in the counter', 'Total artikel di penghitung'],
+  topic: ['Filter group', 'Kelompok filter'],
+  date: ['Publish date', 'Tanggal terbit'],
+  minutes: ['Minutes to read', 'Lama baca (menit)'],
+  excerpt: ['Short summary (card)', 'Ringkasan (kartu)'],
+  author: ['Author', 'Penulis'],
+  lead: ['Opening summary', 'Pembuka artikel'],
+  relatedSlugsLines: ['Related articles (one slug per line)', 'Artikel terkait (satu slug per baris)'],
+  shortName: ['Short name', 'Nama singkat'],
+  bio: ['About the author', 'Tentang penulis'],
+  note: ['Small line under the description', 'Baris kecil di bawah deskripsi'],
   // legal pages
   legalBreadcrumb: ['Navigation path', 'Navigasi atas'],
   legalTitle: ['Page title', 'Judul halaman'],
@@ -326,6 +344,7 @@ const FIELDS = {
 
 const HINTS = {
   en: {
+    body: 'Articles: empty line between blocks. ## heading, 1. numbered list, > highlighted note, **bold**.',
     metaTitle: 'The blue title in Google results. About 60 characters at most.',
     metaDescription: 'The text under the title in Google results. About 120-160 characters.',
     metaKeywords: 'Separate with commas.',
@@ -351,6 +370,7 @@ const HINTS = {
     gtm: 'Format: GTM-XXXXXXX. Leave empty if you have none.',
   },
   id: {
+    body: 'Artikel: baris kosong antar blok. ## judul, 1. daftar bernomor, > catatan sorotan, **tebal**.',
     metaTitle: 'Judul biru di hasil Google. Maksimal sekitar 60 huruf.',
     metaDescription: 'Teks di bawah judul pada hasil Google. Sekitar 120-160 huruf.',
     metaKeywords: 'Pisahkan dengan koma.',

@@ -7,7 +7,7 @@
 
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
 
-const UIDS = ['api::page.page', 'api::sub-service.sub-service', 'api::project-detail.project-detail'];
+const UIDS = ['api::page.page', 'api::sub-service.sub-service', 'api::project-detail.project-detail', 'api::article.article'];
 
 async function main() {
   const app = await createStrapi(await compileStrapi()).load();

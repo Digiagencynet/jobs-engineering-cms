@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_insights_filters",
+  "info": {
+    "displayName": "Insights \u203a Filter bar",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "all": {
+      "type": "string"
+    },
+    "chips": {
+      "type": "component",
+      "repeatable": true,
+      "component": "insights.chip"
+    },
+    "sortLabel": {
+      "type": "string"
+    },
+    "latest": {
+      "type": "string"
+    },
+    "oldest": {
+      "type": "string"
+    },
+    "empty": {
+      "type": "string"
+    },
+    "showing": {
+      "type": "string"
+    },
+    "loadMore": {
+      "type": "string"
+    },
+    "byText": {
+      "type": "string"
+    },
+    "readText": {
+      "type": "string"
+    }
+  }
+}

@@ -611,6 +611,120 @@ export interface DetailStory extends Struct.ComponentSchema {
   };
 }
 
+export interface InsightsAuthor extends Struct.ComponentSchema {
+  collectionName: 'components_insights_author';
+  info: {
+    displayName: 'Insights \u203A Author';
+    icon: 'layout';
+  };
+  attributes: {
+    bio: Schema.Attribute.Text;
+    company: Schema.Attribute.String;
+    initials: Schema.Attribute.String;
+    name: Schema.Attribute.String;
+    role: Schema.Attribute.String;
+    shortName: Schema.Attribute.String;
+  };
+}
+
+export interface InsightsChip extends Struct.ComponentSchema {
+  collectionName: 'components_insights_chip';
+  info: {
+    displayName: 'Insights \u203A Category button';
+    icon: 'layout';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    topic: Schema.Attribute.String;
+  };
+}
+
+export interface InsightsDetail extends Struct.ComponentSchema {
+  collectionName: 'components_insights_detail';
+  info: {
+    displayName: 'Insights \u203A Article page texts';
+    icon: 'layout';
+  };
+  attributes: {
+    authorEyebrow: Schema.Attribute.String;
+    authorLink: Schema.Attribute.String;
+    copied: Schema.Attribute.String;
+    ctaButton: Schema.Attribute.Component<'content.button', false>;
+    ctaDescription: Schema.Attribute.Text;
+    ctaEyebrow: Schema.Attribute.String;
+    ctaTitle: Schema.Attribute.String;
+    homeText: Schema.Attribute.String;
+    insightsText: Schema.Attribute.String;
+    relatedEyebrow: Schema.Attribute.String;
+    relatedTitle: Schema.Attribute.String;
+    shareText: Schema.Attribute.String;
+  };
+}
+
+export interface InsightsFeatured extends Struct.ComponentSchema {
+  collectionName: 'components_insights_featured';
+  info: {
+    displayName: 'Insights \u203A Featured block';
+    icon: 'layout';
+  };
+  attributes: {
+    byText: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    linkText: Schema.Attribute.String;
+  };
+}
+
+export interface InsightsFilters extends Struct.ComponentSchema {
+  collectionName: 'components_insights_filters';
+  info: {
+    displayName: 'Insights \u203A Filter bar';
+    icon: 'layout';
+  };
+  attributes: {
+    all: Schema.Attribute.String;
+    byText: Schema.Attribute.String;
+    chips: Schema.Attribute.Component<'insights.chip', true>;
+    empty: Schema.Attribute.String;
+    latest: Schema.Attribute.String;
+    loadMore: Schema.Attribute.String;
+    oldest: Schema.Attribute.String;
+    readText: Schema.Attribute.String;
+    showing: Schema.Attribute.String;
+    sortLabel: Schema.Attribute.String;
+  };
+}
+
+export interface InsightsHero extends Struct.ComponentSchema {
+  collectionName: 'components_insights_hero';
+  info: {
+    displayName: 'Insights \u203A Hero';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    note: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface InsightsSubscribe extends Struct.ComponentSchema {
+  collectionName: 'components_insights_subscribe';
+  info: {
+    displayName: 'Insights \u203A Subscribe box';
+    icon: 'layout';
+  };
+  attributes: {
+    button: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    placeholder: Schema.Attribute.String;
+    privacy: Schema.Attribute.Component<'content.button', false>;
+    success: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface LegalCta extends Struct.ComponentSchema {
   collectionName: 'components_legal_ctas';
   info: {
@@ -1692,6 +1806,13 @@ declare module '@strapi/strapi' {
       'detail.related': DetailRelated;
       'detail.related-item': DetailRelatedItem;
       'detail.story': DetailStory;
+      'insights.author': InsightsAuthor;
+      'insights.chip': InsightsChip;
+      'insights.detail': InsightsDetail;
+      'insights.featured': InsightsFeatured;
+      'insights.filters': InsightsFilters;
+      'insights.hero': InsightsHero;
+      'insights.subscribe': InsightsSubscribe;
       'legal.cta': LegalCta;
       'legal.help': LegalHelp;
       'legal.meta': LegalMeta;

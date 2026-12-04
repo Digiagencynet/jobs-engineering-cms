@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_insights_hero",
+  "info": {
+    "displayName": "Insights \u203a Hero",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}
