@@ -1,5 +1,7 @@
 # 🚀 Getting started with Strapi
 
+> **Setup on a new computer and how to open a pull request: [CONTRIBUTING.md](CONTRIBUTING.md).**
+
 Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
 
 ### `develop`
