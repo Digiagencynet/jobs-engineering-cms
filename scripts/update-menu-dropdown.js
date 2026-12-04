@@ -1,6 +1,6 @@
 'use strict';
 
-// Pushes nav.json `links` and `dropdown.columns` (Services mega menu) into the existing
+// Pushes nav.json `links`, `ctaButton` and `dropdown.columns` (Services mega menu) into the existing
 // Strapi menu entry for both locales. Run: node scripts/update-menu-dropdown.js
 const path = require('path');
 const fs = require('fs');
@@ -38,6 +38,8 @@ async function main() {
         locale,
         data: {
           ...toDropdown(readNav(locale)),
+          ctaText: readNav(locale).ctaButton?.text,
+          ctaHref: readNav(locale).ctaButton?.href,
           links: (readNav(locale).links || []).map((l) => ({ name: l.name, href: l.href, icon: l.icon, hasDropdown: !!l.hasDropdown })),
         },
         status: 'published',
