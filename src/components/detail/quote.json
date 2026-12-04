@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_detail_quote",
+  "info": {
+    "displayName": "Project Detail \u203a Quote",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "text"
+    },
+    "initials": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    }
+  }
+}

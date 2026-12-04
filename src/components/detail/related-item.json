@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_detail_related_item",
+  "info": {
+    "displayName": "Project Detail \u203a Related project",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "slug": {
+      "type": "string"
+    },
+    "tagsLines": {
+      "type": "text"
+    }
+  }
+}

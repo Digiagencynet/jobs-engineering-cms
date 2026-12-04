@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_detail_hero",
+  "info": {
+    "displayName": "Project Detail \u203a Hero",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "homeText": {
+      "type": "string"
+    },
+    "projectsText": {
+      "type": "string"
+    },
+    "currentText": {
+      "type": "string"
+    },
+    "tagsLines": {
+      "type": "text"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "location": {
+      "type": "string"
+    },
+    "delivered": {
+      "type": "string"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image"
+    }
+  }
+}

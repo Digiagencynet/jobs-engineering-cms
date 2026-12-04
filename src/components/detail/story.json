@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_detail_story",
+  "info": {
+    "displayName": "Project Detail \u203a Story",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "blocks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "detail.block"
+    }
+  }
+}

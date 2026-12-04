@@ -113,6 +113,9 @@ async function pageFields(app, upload, key, content) {
   return toFields(app, upload, app.contentTypes['api::page.page'].attributes, prefixed);
 }
 
+const projectDetailFields = (app, upload, content) =>
+  toFields(app, upload, app.contentTypes['api::project-detail.project-detail'].attributes, content);
+
 // Service breadcrumb ([{ text, url }]) and footer ({ ... }) -> components.
 async function serviceExtraFields(app, upload, { breadcrumb, footer }) {
   const { attributes } = app.contentTypes['api::service.service'];
@@ -122,4 +125,4 @@ async function serviceExtraFields(app, upload, { breadcrumb, footer }) {
   };
 }
 
-module.exports = { PAGE_PREFIX, toLines, createUploader, subServiceFields, pageFields, serviceExtraFields };
+module.exports = { PAGE_PREFIX, toLines, createUploader, subServiceFields, projectDetailFields, pageFields, serviceExtraFields };

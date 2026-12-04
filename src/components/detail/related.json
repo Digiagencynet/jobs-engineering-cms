@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_detail_related",
+  "info": {
+    "displayName": "Project Detail \u203a Related work",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "linkText": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "detail.related-item"
+    }
+  }
+}

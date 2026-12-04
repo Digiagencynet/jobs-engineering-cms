@@ -428,6 +428,189 @@ export interface ContentSpecRow extends Struct.ComponentSchema {
   };
 }
 
+export interface DetailBlock extends Struct.ComponentSchema {
+  collectionName: 'components_detail_block';
+  info: {
+    displayName: 'Project Detail \u203A Story block';
+    icon: 'layout';
+  };
+  attributes: {
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface DetailCta extends Struct.ComponentSchema {
+  collectionName: 'components_detail_cta';
+  info: {
+    displayName: 'Project Detail \u203A Closing banner';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    primary: Schema.Attribute.Component<'content.button', false>;
+    secondary: Schema.Attribute.Component<'content.button', false>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface DetailDiscipline extends Struct.ComponentSchema {
+  collectionName: 'components_detail_discipline';
+  info: {
+    displayName: 'Project Detail \u203A Discipline card';
+    icon: 'layout';
+  };
+  attributes: {
+    icon: Schema.Attribute.Component<'content.icon', false>;
+    linkText: Schema.Attribute.String;
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface DetailDisciplines extends Struct.ComponentSchema {
+  collectionName: 'components_detail_disciplines';
+  info: {
+    displayName: 'Project Detail \u203A Disciplines';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    items: Schema.Attribute.Component<'detail.discipline', true>;
+    title: Schema.Attribute.String;
+    titleMuted: Schema.Attribute.String;
+  };
+}
+
+export interface DetailFact extends Struct.ComponentSchema {
+  collectionName: 'components_detail_fact';
+  info: {
+    displayName: 'Project Detail \u203A Fact';
+    icon: 'layout';
+  };
+  attributes: {
+    label: Schema.Attribute.String;
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface DetailGallery extends Struct.ComponentSchema {
+  collectionName: 'components_detail_gallery';
+  info: {
+    displayName: 'Project Detail \u203A Gallery';
+    icon: 'layout';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    photos: Schema.Attribute.Component<'detail.photo', true>;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface DetailHero extends Struct.ComponentSchema {
+  collectionName: 'components_detail_hero';
+  info: {
+    displayName: 'Project Detail \u203A Hero';
+    icon: 'layout';
+  };
+  attributes: {
+    currentText: Schema.Attribute.String;
+    delivered: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    homeText: Schema.Attribute.String;
+    image: Schema.Attribute.Component<'content.image', false>;
+    location: Schema.Attribute.String;
+    projectsText: Schema.Attribute.String;
+    tagsLines: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface DetailOutcome extends Struct.ComponentSchema {
+  collectionName: 'components_detail_outcome';
+  info: {
+    displayName: 'Project Detail \u203A Outcome';
+    icon: 'layout';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    eyebrow: Schema.Attribute.String;
+    pointsLines: Schema.Attribute.Text;
+    quote: Schema.Attribute.Component<'detail.quote', false>;
+    title: Schema.Attribute.String;
+    titleAccent: Schema.Attribute.String;
+  };
+}
+
+export interface DetailPhoto extends Struct.ComponentSchema {
+  collectionName: 'components_detail_photo';
+  info: {
+    displayName: 'Project Detail \u203A Photo';
+    icon: 'layout';
+  };
+  attributes: {
+    caption: Schema.Attribute.String;
+    image: Schema.Attribute.Component<'content.image', false>;
+  };
+}
+
+export interface DetailQuote extends Struct.ComponentSchema {
+  collectionName: 'components_detail_quote';
+  info: {
+    displayName: 'Project Detail \u203A Quote';
+    icon: 'layout';
+  };
+  attributes: {
+    company: Schema.Attribute.String;
+    initials: Schema.Attribute.String;
+    name: Schema.Attribute.String;
+    role: Schema.Attribute.String;
+    text: Schema.Attribute.Text;
+  };
+}
+
+export interface DetailRelated extends Struct.ComponentSchema {
+  collectionName: 'components_detail_related';
+  info: {
+    displayName: 'Project Detail \u203A Related work';
+    icon: 'layout';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    items: Schema.Attribute.Component<'detail.related-item', true>;
+    linkText: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface DetailRelatedItem extends Struct.ComponentSchema {
+  collectionName: 'components_detail_related_item';
+  info: {
+    displayName: 'Project Detail \u203A Related project';
+    icon: 'layout';
+  };
+  attributes: {
+    slug: Schema.Attribute.String;
+    tagsLines: Schema.Attribute.Text;
+  };
+}
+
+export interface DetailStory extends Struct.ComponentSchema {
+  collectionName: 'components_detail_story';
+  info: {
+    displayName: 'Project Detail \u203A Story';
+    icon: 'layout';
+  };
+  attributes: {
+    blocks: Schema.Attribute.Component<'detail.block', true>;
+    eyebrow: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface LegalCta extends Struct.ComponentSchema {
   collectionName: 'components_legal_ctas';
   info: {
@@ -1496,6 +1679,19 @@ declare module '@strapi/strapi' {
       'content.image': ContentImage;
       'content.named-link': ContentNamedLink;
       'content.spec-row': ContentSpecRow;
+      'detail.block': DetailBlock;
+      'detail.cta': DetailCta;
+      'detail.discipline': DetailDiscipline;
+      'detail.disciplines': DetailDisciplines;
+      'detail.fact': DetailFact;
+      'detail.gallery': DetailGallery;
+      'detail.hero': DetailHero;
+      'detail.outcome': DetailOutcome;
+      'detail.photo': DetailPhoto;
+      'detail.quote': DetailQuote;
+      'detail.related': DetailRelated;
+      'detail.related-item': DetailRelatedItem;
+      'detail.story': DetailStory;
       'legal.cta': LegalCta;
       'legal.help': LegalHelp;
       'legal.meta': LegalMeta;

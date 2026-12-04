@@ -3,6 +3,7 @@
 // Copies the JSON-only pages of the Astro site into Strapi:
 //   - Page (api::page.page): contact, projects, privacy, terms, error-404, error-500, maintenance
 //   - Sub-service (api::sub-service.sub-service): every file in subservices/<parent>/<slug>.json
+//   - Project Detail (api::project-detail.project-detail): every file in project-details/
 // Source of truth: ../jobs-engineering/src/data/content/{id,en}/...
 // id and en of the same page are stored as two locales of one document.
 // Existing entries are updated (every section is REPLACED, including edits made in the admin),
@@ -12,6 +13,7 @@
 //   node scripts/sync-pages.js pages          (only Page entries)
 //   node scripts/sync-pages.js pages projects (only the Page with this key)
 //   node scripts/sync-pages.js sub-services   (only Sub-service entries)
+//   node scripts/sync-pages.js project-details (only Project Detail entries)
 
 const path = require('path');
 const fs = require('fs');
@@ -136,13 +138,45 @@ async function syncSubServices(app, upload) {
   }
 }
 
+async function syncProjectDetails(app, upload) {
+  console.log(`Project details (site ${SITE})`);
+  const docs = app.documents('api::project-detail.project-detail');
+  // id and en cards are kept in the same order on the Projects page.
+  const [idCards, enCards] = ['id', 'en'].map((locale) => readJson(`${locale}/projects.json`).items);
+  const dir = path.join(CONTENT_DIR, 'id', 'project-details');
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const idSlug = file.replace(/\.json$/, '');
+    const index = idCards.findIndex((p) => p.slug === idSlug);
+    if (index === -1) {
+      console.warn(`  [skip] ${idSlug}: no card with this slug in id/projects.json`);
+      continue;
+    }
+    const slugs = { id: idSlug, en: enCards[index].slug };
+    const localeData = [];
+    for (const locale of ['id', 'en']) {
+      const rel = `${locale}/project-details/${slugs[locale]}.json`;
+      if (!fs.existsSync(path.join(CONTENT_DIR, rel))) {
+        console.warn(`  [skip ${locale}] missing ${rel}`);
+        continue;
+      }
+      const json = readJson(rel);
+      const { data, content } = split(json, { site: SITE, slug: slugs[locale], name: firstLine(json.title) });
+      delete content.title;
+      const sections = await fields.projectDetailFields(app, upload, content);
+      localeData.push([locale, { ...data, ...sections }]);
+    }
+    await upsert(docs, `project detail ${idSlug}`, (locale) => ({ site: SITE, slug: slugs[locale] }), localeData);
+  }
+}
+
 async function main() {
   const app = await createStrapi(await compileStrapi()).load();
   app.log.level = 'error';
   try {
     const upload = fields.createUploader(app);
-    if (ONLY !== 'sub-services') await syncPages(app, upload);
-    if (ONLY !== 'pages') await syncSubServices(app, upload);
+    if (!ONLY || ONLY === 'pages') await syncPages(app, upload);
+    if (!ONLY || ONLY === 'sub-services') await syncSubServices(app, upload);
+    if (!ONLY || ONLY === 'project-details') await syncProjectDetails(app, upload);
     console.log('Done.');
   } finally {
     await app.destroy();

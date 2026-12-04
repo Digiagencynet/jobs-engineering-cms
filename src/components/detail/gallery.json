@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_detail_gallery",
+  "info": {
+    "displayName": "Project Detail \u203a Gallery",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "detail.photo"
+    }
+  }
+}

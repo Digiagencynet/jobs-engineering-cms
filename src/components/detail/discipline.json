@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_detail_discipline",
+  "info": {
+    "displayName": "Project Detail \u203a Discipline card",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.icon"
+    },
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "linkText": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

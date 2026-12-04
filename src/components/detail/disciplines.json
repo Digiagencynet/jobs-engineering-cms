@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_detail_disciplines",
+  "info": {
+    "displayName": "Project Detail \u203a Disciplines",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "titleMuted": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "detail.discipline"
+    }
+  }
+}

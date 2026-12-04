@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_detail_photo",
+  "info": {
+    "displayName": "Project Detail \u203a Photo",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.image"
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

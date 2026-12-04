@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_detail_block",
+  "info": {
+    "displayName": "Project Detail \u203a Story block",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    }
+  }
+}

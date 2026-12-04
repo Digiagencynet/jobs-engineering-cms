@@ -1,13 +1,13 @@
 'use strict';
 
-// Grants the Public role read access (find, findOne) to Page and Sub-service, so the Astro site
+// Grants the Public role read access (find, findOne) to Page, Sub-service and Project Detail, so the Astro site
 // can fetch them without a token, and moves "site" to the top of their edit/list layouts.
 //
 //   node scripts/enable-public-pages.js
 
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
 
-const UIDS = ['api::page.page', 'api::sub-service.sub-service'];
+const UIDS = ['api::page.page', 'api::sub-service.sub-service', 'api::project-detail.project-detail'];
 
 async function main() {
   const app = await createStrapi(await compileStrapi()).load();

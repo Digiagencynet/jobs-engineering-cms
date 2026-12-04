@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_detail_cta",
+  "info": {
+    "displayName": "Project Detail \u203a Closing banner",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "primary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button"
+    },
+    "secondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "content.button"
+    }
+  }
+}

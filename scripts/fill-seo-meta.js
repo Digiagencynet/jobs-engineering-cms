@@ -31,6 +31,7 @@ const TYPES = {
   'api::service.service': (e) => `services/${e.slug}`,
   'api::sub-service.sub-service': (e) => `subservices/${e.parent}/${e.slug}`,
   'api::page.page': (e) => PAGE_FILES[e.key],
+  'api::project-detail.project-detail': (e) => `project-details/${e.slug}`,
 };
 
 // Same wording as buildFallbackService in the Astro site (src/lib/services.js).
@@ -38,13 +39,15 @@ const serviceKeywords = (locale, name) =>
   `${name}, JOBS Engineering, ${locale === 'id' ? 'konsultan engineering Indonesia' : 'engineering consultant Indonesia'}`;
 
 // First picture of the page's hero, used as the default share image.
-const heroImage = (entry) => entry.heroImage?.id || entry.hero?.images?.[0]?.upload?.id;
+const heroImage = (entry) => entry.heroImage?.id || entry.hero?.images?.[0]?.upload?.id || entry.hero?.image?.upload?.id;
 
 function populateFor(attributes) {
   return {
     ...(attributes.ogImage && { ogImage: true }),
     ...(attributes.heroImage && { heroImage: true }),
-    ...(attributes.hero?.type === 'component' && { hero: { populate: { images: { populate: { upload: true } } } } }),
+    ...(attributes.hero?.type === 'component' && {
+      hero: { populate: { [attributes.hero.component === 'detail.hero' ? 'image' : 'images']: { populate: { upload: true } } } },
+    }),
   };
 }
 
