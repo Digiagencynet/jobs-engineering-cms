@@ -32,6 +32,9 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "imageAlt": {
+      "type": "string"
     }
   }
 }

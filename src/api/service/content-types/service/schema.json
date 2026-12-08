@@ -194,6 +194,14 @@
         }
       }
     },
+    "heroImageAlt": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "heroBreadcrumbLinks": {
       "type": "component",
       "repeatable": true,
@@ -540,6 +548,14 @@
       "pluginOptions": {
         "i18n": {
           "localized": false
+        }
+      }
+    },
+    "ctaImageAlt": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
         }
       }
     },

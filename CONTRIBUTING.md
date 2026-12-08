@@ -89,6 +89,8 @@ If content types or fields changed, back up the database first, then run what ap
 **Warning:** the sync and update scripts replace text that editors changed in the admin. Do not run
 them on a server where the client edits content without checking first.
 
+To install and run the CMS on your own server, see `docs/DEPLOY-SERVER.md`.
+
 ## 5. Make a change and open a pull request
 
 Do not commit directly to `main`.
