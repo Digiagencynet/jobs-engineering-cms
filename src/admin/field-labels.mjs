@@ -167,6 +167,8 @@ const FIELDS = {
   images: ['Images', 'Gambar'],
   imageAlt: ['Image description', 'Keterangan gambar'],
   alt: ['Image description', 'Keterangan gambar'],
+  logoAlt: ['Logo description', 'Keterangan logo'],
+  avatarAlt: ['Photo description', 'Keterangan foto'],
   upload: ['Image (upload / replace)', 'Gambar (upload / ganti)'],
   avatar: ['Photo', 'Foto'],
   quote: ['Quote', 'Kutipan'],
@@ -362,7 +364,7 @@ const HINTS = {
     url: 'Example: /contact or https://...',
     href: 'Example: /contact or https://...',
     upload: 'Replace the image here. If empty, the default image is used.',
-    alt: 'Describe the image (for Google and screen readers).',
+    alt: 'Optional. Describes the image for Google and screen readers. Empty = taken from the heading.',
     anchor: 'Used by table of contents links. Lowercase, no spaces.',
     waLink: 'Example: 081234567890. When filled, a WhatsApp button appears on the site.',
     permalink: 'Example: https://www.domain.com',
@@ -388,7 +390,7 @@ const HINTS = {
     url: 'Contoh: /contact atau https://...',
     href: 'Contoh: /contact atau https://...',
     upload: 'Ganti gambar di sini. Kalau kosong, dipakai gambar bawaan.',
-    alt: 'Jelaskan isi gambar (untuk Google dan pembaca layar).',
+    alt: 'Opsional. Keterangan gambar untuk Google dan pembaca layar. Kosong = diambil dari judul.',
     anchor: 'Dipakai untuk link daftar isi. Huruf kecil tanpa spasi.',
     waLink: 'Contoh: 081234567890. Kalau diisi, tombol WhatsApp muncul di situs.',
     permalink: 'Contoh: https://www.domain.com',
@@ -425,5 +427,7 @@ export function labelFor(field, language) {
 
 export function hintFor(field, language) {
   const lang = language === 'id' ? 'id' : 'en';
-  return field.endsWith('Lines') ? LIST_HINT[lang] : HINTS[lang][field] || '';
+  if (field.endsWith('Lines')) return LIST_HINT[lang];
+  // heroImageAlt, logoAlt, ... share the help text of `alt`
+  return HINTS[lang][field.endsWith('Alt') ? 'alt' : field] || '';
 }

@@ -20,7 +20,12 @@
     "avatar": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "avatarAlt": {
+      "type": "string"
     }
   }
 }

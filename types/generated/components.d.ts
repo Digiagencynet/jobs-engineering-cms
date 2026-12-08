@@ -1093,6 +1093,7 @@ export interface SharedClientLogo extends Struct.ComponentSchema {
   };
   attributes: {
     logo: Schema.Attribute.Media<'images'>;
+    logoAlt: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -1147,6 +1148,7 @@ export interface SharedProject extends Struct.ComponentSchema {
     category: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
     tags: Schema.Attribute.JSON;
     tagsLines: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -1240,6 +1242,7 @@ export interface SharedTestimonial extends Struct.ComponentSchema {
   };
   attributes: {
     avatar: Schema.Attribute.Media<'images'>;
+    avatarAlt: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     quote: Schema.Attribute.Text & Schema.Attribute.Required;
     role: Schema.Attribute.String;

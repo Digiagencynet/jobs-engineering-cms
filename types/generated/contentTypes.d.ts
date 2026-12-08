@@ -2548,6 +2548,12 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
           localized: false;
         };
       }>;
+    ctaImageAlt: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     ctaLinkText: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -2642,6 +2648,12 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
+        };
+      }>;
+    heroImageAlt: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
         };
       }>;
     heroPrimaryButtonText: Schema.Attribute.Text &
