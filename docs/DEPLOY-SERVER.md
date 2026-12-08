@@ -1,34 +1,34 @@
-# Deploy Strapi (CMS) ke server
+# Deploy Strapi (CMS) to a server
 
-Panduan untuk server sendiri (VPS) dengan Ubuntu 22.04 / 24.04. Website Astro punya panduan
-terpisah: `jobs-engineering/docs/DEPLOY-SERVER.md`. **Deploy CMS dulu, baru website.**
+Guide for a self-hosted server (VPS) with Ubuntu 22.04 / 24.04. The Astro website has its own
+guide: `jobs-engineering/docs/DEPLOY-SERVER.md`. **Deploy the CMS first, then the website.**
 
-> Status: ditulis 2026-12-08 dari konfigurasi di repo. **Belum pernah dijalankan di server.**
-> Yang sudah dites hanya restore dump database (di MySQL 8.0 lokal).
+> Status: written 2026-12-08 from the configuration in the repo. **Never run on a server.**
+> The only tested step is restoring the database dump (into a local MySQL 8.0).
 
-Ganti `cms.example.com` dengan domain asli.
+Replace `cms.example.com` with the real domain.
 
-## 1. Kebutuhan server
+## 1. Server requirements
 
 | | Minimum |
 |---|---|
-| CPU / RAM / disk | 2 vCPU, 4 GB RAM, 20 GB (kalau RAM 2 GB, wajib tambah swap) |
-| OS | Ubuntu 22.04 atau 24.04 LTS |
-| Domain | `cms.example.com` mengarah (A record) ke IP server |
+| CPU / RAM / disk | 2 vCPU, 4 GB RAM, 20 GB (with 2 GB RAM, swap is required) |
+| OS | Ubuntu 22.04 or 24.04 LTS |
+| Domain | `cms.example.com` points (A record) to the server IP |
 
-## 2. Yang harus di-install
+## 2. What to install
 
-| Software | Versi | Fungsi |
+| Software | Version | Purpose |
 |---|---|---|
-| Git | bawaan | ambil kode |
-| Node.js + npm | **22.x** terbaru (npm ikut terpasang) | menjalankan Strapi dan Astro |
-| MySQL | **8.0 ke atas** (bukan MariaDB: dump memakai `utf8mb4_0900_ai_ci`) | database |
-| PM2 | terbaru | menjaga proses tetap jalan |
-| Nginx | bawaan | reverse proxy |
-| Certbot | bawaan | sertifikat HTTPS |
-| build-essential | bawaan | compile modul native bila perlu |
+| Git | distro default | get the code |
+| Node.js + npm | latest **22.x** (npm comes with it) | run Strapi and Astro |
+| MySQL | **8.0 or newer** (not MariaDB: the dump uses `utf8mb4_0900_ai_ci`) | database |
+| PM2 | latest | keep processes running |
+| Nginx | distro default | reverse proxy |
+| Certbot | distro default | HTTPS certificate |
+| build-essential | distro default | compile native modules if needed |
 
-Docker **tidak wajib** di server (di lokal hanya dipakai untuk MySQL).
+Docker is **not required** on the server (locally it is only used for MySQL).
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -41,7 +41,7 @@ sudo npm install -g pm2
 node -v && npm -v && mysql --version
 ```
 
-Firewall (port 1337 dan 3306 **tidak** dibuka):
+Firewall (ports 1337 and 3306 stay **closed**):
 
 ```bash
 sudo ufw allow OpenSSH
@@ -49,7 +49,7 @@ sudo ufw allow 'Nginx Full'
 sudo ufw enable
 ```
 
-Swap, kalau RAM kurang dari 4 GB:
+Swap, when there is less than 4 GB RAM:
 
 ```bash
 sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile
@@ -65,15 +65,16 @@ sudo mysql
 
 ```sql
 CREATE DATABASE jobs_strapi CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-CREATE USER 'jobs'@'localhost' IDENTIFIED BY 'GANTI_PASSWORD_KUAT';
+CREATE USER 'jobs'@'localhost' IDENTIFIED BY 'USE_A_STRONG_PASSWORD';
 GRANT ALL PRIVILEGES ON jobs_strapi.* TO 'jobs'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-## 4. Ambil kode
+## 4. Get the code
 
-Kedua repo harus **bersebelahan dengan nama persis ini** (script CMS membaca
-`../jobs-engineering`). Repo private, jadi server butuh akses GitHub (deploy key atau `gh auth login`).
+Both repos must sit **side by side with exactly these names** (the CMS scripts read
+`../jobs-engineering`). The repos are private, so the server needs GitHub access (deploy key or
+`gh auth login`).
 
 ```bash
 sudo mkdir -p /var/www/jobs-en && sudo chown $USER:$USER /var/www/jobs-en
@@ -83,20 +84,20 @@ git clone https://github.com/Digiagencynet/jobs-engineering-cms.git
 cd jobs-engineering-cms
 ```
 
-## 5. Setting proxy (sekali saja, di komputer dev)
+## 5. Proxy settings (once, on a development computer)
 
-`config/server.ts` belum punya setting untuk berjalan di belakang Nginx + HTTPS. Tanpa ini, login
-admin biasanya gagal (`Cannot send secure cookie over unencrypted connection`). Tambahkan dua baris
-ini di dalam `config` pada `config/server.ts`, lalu commit dan merge:
+`config/server.ts` has no settings yet for running behind Nginx + HTTPS. Without them the admin
+login usually fails (`Cannot send secure cookie over unencrypted connection`). Add these two lines
+inside `config` in `config/server.ts`, then commit and merge:
 
 ```ts
   url: env('PUBLIC_URL', ''),
   proxy: { koa: env.bool('IS_PROXIED', false) },
 ```
 
-Di lokal tidak berubah apa-apa karena kedua variabel kosong.
+Nothing changes locally because both variables are empty.
 
-## 6. File `.env`
+## 6. The `.env` file
 
 ```bash
 cp .env.example .env
@@ -110,72 +111,72 @@ PORT=1337
 PUBLIC_URL=https://cms.example.com
 IS_PROXIED=true
 
-APP_KEYS="acak1,acak2,acak3,acak4"
-API_TOKEN_SALT=acak
-ADMIN_JWT_SECRET=acak
-TRANSFER_TOKEN_SALT=acak
-JWT_SECRET=acak
-ENCRYPTION_KEY=acak
+APP_KEYS="random1,random2,random3,random4"
+API_TOKEN_SALT=random
+ADMIN_JWT_SECRET=random
+TRANSFER_TOKEN_SALT=random
+JWT_SECRET=random
+ENCRYPTION_KEY=random
 
 DATABASE_CLIENT=mysql
 DATABASE_HOST=127.0.0.1
 DATABASE_PORT=3306
 DATABASE_NAME=jobs_strapi
 DATABASE_USERNAME=jobs
-DATABASE_PASSWORD=GANTI_PASSWORD_KUAT
+DATABASE_PASSWORD=USE_A_STRONG_PASSWORD
 ```
 
-Buat nilai acak (satu per satu, jangan pakai ulang):
+Generate the random values (one each, never reuse):
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(24).toString('base64'))"
 ```
 
-`DATABASE_CLIENT=mysql` wajib. Tanpa itu Strapi jalan dengan SQLite kosong.
+`DATABASE_CLIENT=mysql` is required. Without it Strapi starts with an empty SQLite database.
 
-## 7. Isi database dan gambar
+## 7. Load the database and images
 
-Konten **tidak ada di Git**. Pakai backup dari komputer dev (`jobs-en/backup-YYYY-MM-DD/`):
-`jobs-db.sql`, `jobs-uploads.tar.gz`, `SHA256SUMS.txt`.
+Content is **not in Git**. Use a backup from the development computer
+(`jobs-en/backup-<date>/`): `jobs-db.sql`, `jobs-uploads.tar.gz`, `SHA256SUMS.txt`.
 
-> **Restore menimpa seluruh isi database.** Kalau server sudah dipakai client untuk mengedit
-> konten, jangan restore; backup dulu database server dan bicarakan dengan tim.
+> **Restoring overwrites the whole database.** If the client already edits content on the server, do
+> not restore; back up the server database first and discuss it with the team.
 
-Dari komputer dev:
+From the development computer:
 
 ```bash
-scp -r backup-YYYY-MM-DD user@IP_SERVER:/home/user/
+scp -r backup-<date> user@SERVER_IP:/home/user/
 ```
 
-Di server:
+On the server:
 
 ```bash
-cd ~/backup-YYYY-MM-DD && sha256sum -c SHA256SUMS.txt
+cd ~/backup-<date> && sha256sum -c SHA256SUMS.txt
 mysql -u jobs -p jobs_strapi < jobs-db.sql
 tar -xzf jobs-uploads.tar.gz -C /var/www/jobs-en/jobs-engineering-cms/public/
 ```
 
-Setelah dari backup, tidak perlu menjalankan script `seed-*` atau `update-*`.
+After loading a backup there is no need to run the `seed-*` or `update-*` scripts.
 
-Backup membawa **akun admin lokal** beserta passwordnya. Setelah Strapi hidup, segera ganti
-password, hapus akun yang tidak dipakai, dan buat ulang API token bila ada. Simpan file backup di
-tempat aman dan hapus salinan di server setelah selesai.
+The backup contains the **local admin accounts** and their passwords. Once Strapi is up, change the
+passwords, delete unused accounts and recreate any API token. Keep the backup files somewhere safe
+and delete the copy on the server when done.
 
-## 8. Build dan jalankan
+## 8. Build and run
 
 ```bash
 cd /var/www/jobs-en/jobs-engineering-cms
-npm ci                                   # jangan pakai --omit=dev (TypeScript dibutuhkan)
+npm ci                                   # do not use --omit=dev (TypeScript is needed)
 NODE_ENV=production npm run build
 NODE_ENV=production pm2 start npm --name jobs-cms -- run start
 pm2 save
-pm2 startup                              # jalankan perintah yang ditampilkan
+pm2 startup                              # run the command it prints
 
 pm2 logs jobs-cms --lines 50
 curl -I http://127.0.0.1:1337/admin
 ```
 
-## 9. Nginx dan HTTPS
+## 9. Nginx and HTTPS
 
 `/etc/nginx/sites-available/jobs-cms`:
 
@@ -185,8 +186,8 @@ server {
     server_name cms.example.com;
     client_max_body_size 50M;
 
-    # Gambar boleh di-cache browser. Nama file Strapi memakai hash; kalau file diganti lewat
-    # "replace media" alamatnya tetap, jadi perubahan baru terlihat setelah cache habis (7 hari).
+    # Browsers may cache images. Strapi file names contain a hash; when a file is changed with
+    # "replace media" the address stays the same, so the change shows after the cache expires (7 days).
     location /uploads/ {
         proxy_pass http://127.0.0.1:1337;
         proxy_set_header Host $host;
@@ -213,20 +214,20 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d cms.example.com
 ```
 
-## 10. Cek setelah deploy
+## 10. Checks after deployment
 
-- [ ] `https://cms.example.com/admin` terbuka dan bisa login
-- [ ] Gambar tampil di Media Library
-- [ ] Home, About, Service, Page, Sub-service berisi konten (locale ID dan EN)
-- [ ] API publik bisa dibaca tanpa token (website membacanya begitu): buka
-      `https://cms.example.com/api/pages` dan pastikan ada data, bukan 403
-- [ ] Password admin sudah diganti
+- [ ] `https://cms.example.com/admin` opens and login works
+- [ ] Images show in the Media Library
+- [ ] Home, About, Service, Page and Sub-service have content (ID and EN locales)
+- [ ] The public API is readable without a token (that is how the website reads it): open
+      `https://cms.example.com/api/pages` and make sure it returns data, not 403
+- [ ] Admin passwords have been changed
 
-## 11. Update setelah ada kode baru
+## 11. Updating after new code
 
 ```bash
 cd /var/www/jobs-en
-# 1. backup dulu (bagian 12)
+# 1. back up first (section 12)
 git -C jobs-engineering pull
 cd jobs-engineering-cms
 git pull
@@ -235,18 +236,18 @@ NODE_ENV=production npm run build
 pm2 restart jobs-cms
 ```
 
-Kalau teks di JSON website berubah dan perlu masuk ke Strapi, lihat tabel script di
-`CONTRIBUTING.md` bagian 4. **Script tersebut menimpa editan admin.** Script menulis langsung ke
-database yang ada di `.env` folder ini.
+If text in the website JSON changed and has to go into Strapi, see the script table in
+`CONTRIBUTING.md` section 4. **Those scripts overwrite admin edits.** They write directly to the
+database set in this folder's `.env`.
 
-## 12. Backup rutin di server
+## 12. Regular backups on the server
 
-Simpan kredensial di `~/.my.cnf` (lalu `chmod 600 ~/.my.cnf`):
+Store the credentials in `~/.my.cnf` (then `chmod 600 ~/.my.cnf`):
 
 ```ini
 [mysqldump]
 user=jobs
-password=GANTI_PASSWORD_KUAT
+password=USE_A_STRONG_PASSWORD
 ```
 
 `~/backup-jobs.sh`:
@@ -263,18 +264,18 @@ find "$d" -type f -mtime +14 -delete
 
 ```bash
 chmod +x ~/backup-jobs.sh
-crontab -e      # tambahkan:  0 2 * * * /home/USER/backup-jobs.sh
+crontab -e      # add:  0 2 * * * /home/USER/backup-jobs.sh
 ```
 
-Salin juga backup ke luar server.
+Also copy the backups off the server.
 
-## 13. Kalau ada masalah
+## 13. Troubleshooting
 
-| Gejala | Cek |
+| Symptom | Check |
 |---|---|
 | `502 Bad Gateway` | `pm2 status`, `pm2 logs jobs-cms` |
-| Login admin gagal / error secure cookie | bagian 5, `IS_PROXIED=true`, header `X-Forwarded-Proto` |
-| Admin kosong, minta buat akun baru | `DATABASE_*` salah, atau backup belum di-restore |
-| Gambar 404 | `public/uploads/` belum diekstrak |
-| Build mati (`Killed` / heap out of memory) | tambah swap (bagian 2) |
-| Upload gagal `413` | `client_max_body_size` di Nginx |
+| Admin login fails / secure cookie error | section 5, `IS_PROXIED=true`, `X-Forwarded-Proto` header |
+| Empty admin asking to create an account | wrong `DATABASE_*`, or the backup was not restored |
+| Images return 404 | `public/uploads/` was not extracted |
+| Build is killed (`Killed` / heap out of memory) | add swap (section 2) |
+| Upload fails with `413` | `client_max_body_size` in Nginx |
