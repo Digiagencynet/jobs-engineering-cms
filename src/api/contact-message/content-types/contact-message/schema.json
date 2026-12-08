@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_messages",
+  "info": {
+    "singularName": "contact-message",
+    "pluralName": "contact-messages",
+    "displayName": "Contact Message",
+    "description": "Messages sent from the website forms"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "source": { "type": "enumeration", "enum": ["contact", "brief"], "required": true },
+    "name": { "type": "string" },
+    "email": { "type": "email" },
+    "phone": { "type": "string" },
+    "company": { "type": "string" },
+    "location": { "type": "string" },
+    "discipline": { "type": "string" },
+    "industry": { "type": "string" },
+    "scale": { "type": "string" },
+    "message": { "type": "text" },
+    "details": { "type": "text" },
+    "page": { "type": "string" },
+    "language": { "type": "string" },
+    "site": { "type": "string" }
+  }
+}
