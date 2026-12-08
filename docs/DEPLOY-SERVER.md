@@ -185,6 +185,15 @@ server {
     server_name cms.example.com;
     client_max_body_size 50M;
 
+    # Gambar boleh di-cache browser. Nama file Strapi memakai hash; kalau file diganti lewat
+    # "replace media" alamatnya tetap, jadi perubahan baru terlihat setelah cache habis (7 hari).
+    location /uploads/ {
+        proxy_pass http://127.0.0.1:1337;
+        proxy_set_header Host $host;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "public, max-age=604800";
+    }
+
     location / {
         proxy_pass http://127.0.0.1:1337;
         proxy_http_version 1.1;
