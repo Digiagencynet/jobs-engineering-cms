@@ -400,6 +400,7 @@ export interface ContentImage extends Struct.ComponentSchema {
   attributes: {
     alt: Schema.Attribute.String;
     filePath: Schema.Attribute.String;
+    mobileUrl: Schema.Attribute.String;
     upload: Schema.Attribute.Media<'images'>;
   };
 }

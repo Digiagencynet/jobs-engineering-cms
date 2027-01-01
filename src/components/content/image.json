@@ -19,6 +19,9 @@
     },
     "alt": {
       "type": "string"
+    },
+    "mobileUrl": {
+      "type": "string"
     }
   }
 }
